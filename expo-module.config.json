@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "podspecPath": "ReactNativeVin.podspec",
+    "modules": ["VinModule"]
+  },
+  "android": {
+    "modules": ["app.parkr.vin.reactnative.VinModule"]
+  }
+}

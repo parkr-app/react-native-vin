@@ -1,0 +1,59 @@
+{
+  "name": "react-native-vin",
+  "version": "0.1.0",
+  "description": "On-device VIN scanner and decoder for React Native and Expo",
+  "source": "./src/index.tsx",
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/typescript/src/index.d.ts",
+      "default": "./lib/module/index.js"
+    },
+    "./package.json": "./package.json",
+    "./app.plugin.js": "./app.plugin.js"
+  },
+  "files": [
+    "src",
+    "lib",
+    "android/build.gradle",
+    "android/src",
+    "ios/*.swift",
+    "ios/VinKit.xcframework",
+    "app.plugin.js",
+    "expo-module.config.json",
+    "ReactNativeVin.podspec",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepare": "bob build"
+  },
+  "keywords": ["react-native", "expo", "ios", "android", "vin", "vin-scanner", "vin-decoder", "vehicle", "barcode", "ocr"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parkr-app/react-native-vin.git"
+  },
+  "author": "Bileier AS <post@parkr.app> (https://vin.parkr.app)",
+  "license": "MIT",
+  "homepage": "https://vin.parkr.app",
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "expo-modules-core": "~58.0.22",
+    "react": "19.3.0",
+    "react-native": "0.88.0",
+    "react-native-builder-bob": "^0.43.2",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "expo-modules-core": "*",
+    "react": "*",
+    "react-native": "*"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [["module", { "esm": true }], ["typescript", { "project": "tsconfig.json" }]]
+  }
+}
