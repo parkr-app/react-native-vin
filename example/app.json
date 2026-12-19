@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "VIN",
+    "slug": "react-native-vin-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "appleTeamId": "M8988PS6A4",
+      "bundleIdentifier": "app.parkr.vin.example",
+      "infoPlist": {
+        "CFBundleDisplayName": "VIN"
+      }
+    },
+    "android": {
+      "package": "app.parkr.vin.example",
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "./plugins/withUIScene.js",
+      "./plugins/withVinCoreSource.js",
+      ["react-native-vin", { "cameraPermission": "VIN needs your camera to scan vehicle identification numbers." }],
+      "expo-dev-client",
+      ["expo-image-picker", { "photosPermission": "VIN needs your photos to scan a VIN from a picture." }]
+    ]
+  }
+}

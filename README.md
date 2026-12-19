@@ -42,3 +42,16 @@ export VIN_CORE_DIR=$HOME/Documents/GitHub/vin-core/core
 ```
 
 On iOS add `pod 'VinKit', :path => "#{ENV['VIN_CORE_DIR']}/ios"` to the app's Podfile.
+
+## Example
+
+The [`example/`](example) app has three tabs: a live camera scanner, a photo picker and a text field that decodes any VIN you type or paste. It builds the core from a `vin-core` checkout next to this repo; set `VIN_CORE_DIR` to use another one.
+
+```sh
+yarn install
+yarn example prebuild
+yarn example ios
+yarn example android
+```
+
+If `pod install` fails with `Unicode Normalization not appropriate for ASCII-8BIT`, run it with `LANG=en_US.UTF-8`.

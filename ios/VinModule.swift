@@ -21,12 +21,12 @@ public class VinModule: Module {
 
     AsyncFunction("scanImage") { (uri: String) -> [[String: Any]] in
       guard let url = uri.hasPrefix("/") ? URL(fileURLWithPath: uri) : URL(string: uri) else {
-        throw Exception(name: "ERR_FILE", description: "Invalid image URI \(uri)")
+        throw Exception(name: "VinError", description: "Invalid image URI \(uri)", code: "ERR_FILE")
       }
       do {
         return try Vin.scanImage(contentsOf: url).map(\.dictionary)
       } catch let error as VinError {
-        throw Exception(name: error.code.rawValue, description: error.message)
+        throw Exception(name: "VinError", description: error.message, code: error.code.rawValue)
       }
     }
 
