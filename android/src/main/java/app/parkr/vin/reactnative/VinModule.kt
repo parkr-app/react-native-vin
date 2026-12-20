@@ -25,6 +25,24 @@ class VinModule : Module() {
 
     Function("isValid") { vin: String -> Vin.isValid(vin) }
 
+    OnCreate {
+      Vin.framework = "react-native"
+      appContext.reactContext?.let { Vin.init(it) }
+    }
+
+    Function("setTelemetryEnabled") { enabled: Boolean ->
+      appContext.reactContext?.let { Vin.init(it) }
+      Vin.setTelemetryEnabled(enabled)
+    }
+
+    Function("setFrameworkVersion") { version: String ->
+      Vin.frameworkVersion = version
+    }
+
+    AsyncFunction("getCameraPermissionsAsync") { promise: Promise ->
+      Permissions.getPermissionsWithPermissionsManager(appContext.permissions, promise, Manifest.permission.CAMERA)
+    }
+
     Function("decode") { vin: String -> Vin.decode(vin)?.toMap() }
 
     Function("findInText") { text: String -> Vin.findInText(text) }
@@ -44,6 +62,7 @@ class VinModule : Module() {
     View(VinExpoView::class) {
       Prop("isActive") { view: VinExpoView, value: Boolean -> view.camera.isActive = value }
       Prop("torch") { view: VinExpoView, value: Boolean -> view.camera.torch = value }
+      Prop("throttle") { view: VinExpoView, value: Double -> view.camera.throttle = value.toLong() }
       Prop("zoom") { view: VinExpoView, value: Double -> view.camera.zoom = value }
       Prop("showOverlay") { view: VinExpoView, value: Boolean -> view.camera.showOverlay = value }
       Prop("region") { view: VinExpoView, value: RegionRecord? -> view.camera.region = value?.toRect() }

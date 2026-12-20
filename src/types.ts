@@ -1,3 +1,4 @@
+import type { PermissionResponse } from 'expo-modules-core';
 import type { ColorValue } from 'react-native';
 
 export type VinSource = 'barcode' | 'text';
@@ -25,10 +26,22 @@ export type VinResult = {
   source: VinSource;
   checksumValid: boolean;
   info: VinInfo;
+  box?: BoundingBox;
+  frameWidth?: number;
+  frameHeight?: number;
 };
 
+export interface FrameInfo {
+  frameWidth: number;
+  frameHeight: number;
+}
+
+export type CameraPermissionResponse = PermissionResponse;
+
+export type VinErrorCode = 'ERR_CAMERA' | 'ERR_FILE' | 'ERR_DATA' | 'ERR_LICENSE_REQUIRED';
+
 export type VinCameraError = {
-  code: string;
+  code: VinErrorCode;
   message: string;
 };
 

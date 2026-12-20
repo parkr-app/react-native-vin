@@ -4,7 +4,7 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useIsFocused } from 'expo-router';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { VinCameraView, requestCameraPermission, type VinResult } from 'react-native-vin';
+import { VinCameraView, useCameraPermissions, type VinResult } from 'react-native-vin';
 import { SettingsModal } from '../components/SettingsModal';
 import { VinInfoCard } from '../components/VinInfoCard';
 import { MOCK_CAMERA_IMAGE, toOverlayStyle, useVinSettings } from '../contexts/VinSettingsContext';
@@ -21,16 +21,12 @@ export default function ScanScreen() {
   const overlayStyle = useMemo(() => toOverlayStyle(overlay), [overlay]);
   const [showSettings, setShowSettings] = useState(false);
   const [recent, setRecent] = useState<VinResult[]>([]);
-  const [granted, setGranted] = useState<boolean | null>(null);
+  const [permission, requestPermission] = useCameraPermissions({ request: true });
   const [result, setResult] = useState<VinResult | null>(null);
   const [torch, setTorch] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [error, setError] = useState<string | null>(null);
-  const scanning = isFocused && (mockCamera || granted === true) && !result;
-
-  useEffect(() => {
-    requestCameraPermission().then(setGranted);
-  }, []);
+  const scanning = isFocused && (mockCamera || !!permission?.granted) && !result;
 
   useEffect(() => {
     setRecent([]);
@@ -52,14 +48,22 @@ export default function ScanScreen() {
     };
   }, [scanning]);
 
-  if (granted === null) return <View style={styles.container} />;
+  if (!mockCamera && !permission) return <View style={styles.container} />;
 
-  if (!granted && !mockCamera) {
+  if (!mockCamera && !permission?.granted) {
+    const blocked = permission?.canAskAgain === false;
     return (
       <View style={styles.center}>
-        <Text style={styles.permissionText}>Camera access was denied. Enable it in Settings to scan VINs.</Text>
-        <Pressable style={styles.primaryButton} onPress={() => Linking.openSettings()}>
-          <Text style={styles.primaryButtonText}>Open Settings</Text>
+        <Text style={styles.permissionText}>
+          {blocked
+            ? 'Camera access was denied. Enable it in Settings to scan VINs.'
+            : 'Camera access is needed to scan VINs.'}
+        </Text>
+        <Pressable
+          style={styles.primaryButton}
+          onPress={() => (blocked ? Linking.openSettings() : requestPermission())}
+        >
+          <Text style={styles.primaryButtonText}>{blocked ? 'Open Settings' : 'Grant permission'}</Text>
         </Pressable>
         <Pressable style={styles.secondaryButton} onPress={() => setShowSettings(true)}>
           <Text style={styles.secondaryButtonText}>Settings</Text>

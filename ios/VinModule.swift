@@ -7,6 +7,22 @@ public class VinModule: Module {
   public func definition() -> ModuleDefinition {
     Name("Vin")
 
+    OnCreate {
+      Vin.framework = "react-native"
+    }
+
+    Function("setTelemetryEnabled") { (enabled: Bool) in
+      Vin.setTelemetryEnabled(enabled)
+    }
+
+    Function("setFrameworkVersion") { (version: String) in
+      Vin.frameworkVersion = version
+    }
+
+    AsyncFunction("getCameraPermissionsAsync") { () -> CameraPermissionResponse in
+      CameraPermissionResponse(AVCaptureDevice.authorizationStatus(for: .video))
+    }
+
     Function("isValid") { (vin: String) -> Bool in
       Vin.isValid(vin)
     }
@@ -31,14 +47,15 @@ public class VinModule: Module {
     }
 
     AsyncFunction("requestCameraPermissionsAsync") { (promise: Promise) in
-      AVCaptureDevice.requestAccess(for: .video) { granted in
-        promise.resolve(granted)
+      AVCaptureDevice.requestAccess(for: .video) { _ in
+        promise.resolve(CameraPermissionResponse(AVCaptureDevice.authorizationStatus(for: .video)))
       }
     }
 
     View(VinExpoView.self) {
       Prop("isActive") { (view: VinExpoView, value: Bool) in view.camera.isActive = value }
       Prop("torch") { (view: VinExpoView, value: Bool) in view.camera.torch = value }
+      Prop("throttle") { (view: VinExpoView, value: Double) in view.camera.throttle = value }
       Prop("zoom") { (view: VinExpoView, value: Double) in view.camera.zoom = value }
       Prop("showOverlay") { (view: VinExpoView, value: Bool) in view.camera.showOverlay = value }
       Prop("region") { (view: VinExpoView, value: RegionRecord?) in view.camera.region = value?.rect }
@@ -119,5 +136,27 @@ struct RegionRecord: Record {
 
   var rect: CGRect? {
     width > 0 && height > 0 ? CGRect(x: x, y: y, width: width, height: height) : nil
+  }
+}
+
+struct CameraPermissionResponse: Record {
+  @Field var status: String = "undetermined"
+  @Field var granted: Bool = false
+  @Field var canAskAgain: Bool = true
+  @Field var expires: String = "never"
+
+  init() {}
+
+  init(_ authorization: AVAuthorizationStatus) {
+    switch authorization {
+    case .authorized:
+      status = "granted"
+      granted = true
+    case .notDetermined:
+      status = "undetermined"
+    default:
+      status = "denied"
+      canAskAgain = false
+    }
   }
 }

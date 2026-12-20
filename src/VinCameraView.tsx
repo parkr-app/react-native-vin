@@ -1,6 +1,7 @@
 import { requireNativeViewManager } from 'expo-modules-core';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Image, processColor, type ColorValue, type StyleProp, type ViewStyle } from 'react-native';
+import { getNativeModule } from './VinModule';
 import type { BoundingBox, VinCameraError, VinOverlayStyle, VinResult } from './types';
 
 export type VinCameraViewProps = {
@@ -8,6 +9,7 @@ export type VinCameraViewProps = {
   isActive?: boolean;
   torch?: boolean;
   zoom?: number;
+  throttle?: number;
   showOverlay?: boolean;
   overlayStyle?: VinOverlayStyle;
   region?: BoundingBox;
@@ -61,6 +63,7 @@ export function VinCameraView({
   isActive = true,
   torch = false,
   zoom = 1,
+  throttle = 100,
   showOverlay = true,
   overlayStyle,
   showRegion = true,
@@ -73,12 +76,16 @@ export function VinCameraView({
   ...rest
 }: VinCameraViewProps) {
   const nativeOverlayStyle = useMemo(() => toNativeOverlayStyle(overlayStyle), [overlayStyle]);
+  useEffect(() => {
+    getNativeModule();
+  }, []);
   return (
     <NativeView
       {...rest}
       isActive={isActive}
       torch={torch}
       zoom={zoom}
+      throttle={throttle}
       showOverlay={showOverlay}
       overlayStyle={nativeOverlayStyle}
       showRegion={showRegion}

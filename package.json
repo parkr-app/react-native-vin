@@ -20,16 +20,21 @@
     "android/src",
     "ios/*.swift",
     "ios/VinKit.xcframework",
+    "plugin",
     "app.plugin.js",
     "expo-module.config.json",
     "ReactNativeVin.podspec",
     "LICENSE",
+    "SDK-LICENSE.md",
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "example": "yarn workspace react-native-vin-example",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "prepare": "bob build"
+    "prepare": "bob build",
+    "test": "node --test \"plugin/**/*.test.js\"",
+    "prepack": "scripts/check-binaries.sh",
+    "fetch-binaries": "scripts/fetch-binaries.sh"
   },
   "keywords": [
     "react-native",

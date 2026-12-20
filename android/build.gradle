@@ -1,4 +1,8 @@
+import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
+import java.security.KeyFactory
+import java.security.Signature
+import java.security.spec.X509EncodedKeySpec
 
 buildscript {
   ext.ReactNativeVin = [
@@ -74,4 +78,89 @@ dependencies {
   } else {
     implementation "app.parkr:vin:${vinVersion}"
   }
+}
+
+def vinPublicKeys = [
+  "vin-2026-1": "6Gk5pr50KHypmdxbfwipy4CFXqwkHM74UZpwuT6o3fE",
+]
+
+def vinTelemetryDisabled = {
+  def dnt = System.getenv("DO_NOT_TRACK")
+  def opt = System.getenv("VIN_TELEMETRY")
+  (dnt != null && dnt != "" && dnt != "0" && dnt.toLowerCase() != "false") || opt == "0" || opt == "false"
+}
+
+def vinLicenseState = { String key, String appId ->
+  if (key == null || key.trim().isEmpty()) return "missing"
+  try {
+    def parts = key.trim().split("\\.")
+    if (parts.length != 2) return "invalid"
+    def decoder = Base64.getUrlDecoder()
+    def payload = new JsonSlurper().parse(decoder.decode(parts[0]))
+    def raw = vinPublicKeys[payload.kid]
+    if (raw == null) return "invalid"
+    def spki = new ByteArrayOutputStream()
+    spki.write([0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00] as byte[])
+    spki.write(decoder.decode(raw))
+    def publicKey = KeyFactory.getInstance("Ed25519").generatePublic(new X509EncodedKeySpec(spki.toByteArray()))
+    def verifier = Signature.getInstance("Ed25519")
+    verifier.initVerify(publicKey)
+    verifier.update(parts[0].getBytes("UTF-8"))
+    if (!verifier.verify(decoder.decode(parts[1]))) return "invalid"
+    if (!(payload.ids ?: []).contains(appId)) return "other-app"
+    if (payload.exp != null && System.currentTimeMillis() / 1000 > (payload.exp as double)) return "expired"
+    return payload.trial ? "trial" : "licensed"
+  } catch (Exception ignored) {
+    return "invalid"
+  }
+}
+
+def vinAppInfo = { ->
+  def app = rootProject.subprojects.find { it.plugins.hasPlugin("com.android.application") }
+  if (app == null) return null
+  def appId = app.android.defaultConfig.applicationId
+  def manifest = app.file("src/main/AndroidManifest.xml")
+  def key = null
+  if (manifest.exists()) {
+    def matcher = manifest.text =~ /android:name="app\.parkr\.vin\.LICENSE_KEY"\s+android:value="([^"]+)"/
+    if (matcher.find()) key = matcher.group(1)
+  }
+  return [appId: appId, key: key]
+}
+
+["Debug", "Release"].each { variant ->
+  def check = tasks.register("vinBuildCheck${variant}") {
+    outputs.upToDateWhen { false }
+    doLast {
+      def info = vinAppInfo()
+      if (info == null || info.appId == null) return
+      def state = vinLicenseState(info.key, info.appId)
+      if (variant == "Release" && !(state in ["licensed", "trial"])) {
+        logger.warn("react-native-vin: no valid license key for ${info.appId} (${state}). Pro features will be disabled in this release build. Get a key or a 30-day trial at https://vin.parkr.app")
+      }
+      if (vinTelemetryDisabled()) return
+      def body = JsonOutput.toJson([
+        source: "gradle",
+        appId: info.appId,
+        platform: "android",
+        buildType: variant.toLowerCase(),
+        sdkVersion: vinVersion,
+        framework: "react-native",
+        ci: System.getenv("CI") != null,
+        licenseState: state,
+      ])
+      try {
+        def connection = new URL("https://vin.parkr.app/t/build").openConnection()
+        connection.connectTimeout = 2000
+        connection.readTimeout = 2000
+        connection.requestMethod = "POST"
+        connection.doOutput = true
+        connection.setRequestProperty("Content-Type", "application/json")
+        connection.outputStream.withStream { it.write(body.getBytes("UTF-8")) }
+        connection.responseCode
+      } catch (Exception ignored) {
+      }
+    }
+  }
+  tasks.matching { it.name == "pre${variant}Build" }.configureEach { dependsOn(check) }
 }

@@ -13,12 +13,13 @@ npx expo install react-native-vin
 ```
 
 ```tsx
-import { VinCameraView, decodeVin, requestCameraPermission } from 'react-native-vin';
+import { VinCameraView, decodeVin, useCameraPermissions } from 'react-native-vin';
 
-await requestCameraPermission();
+const [permission, requestPermission] = useCameraPermissions({ request: true });
 
 <VinCameraView
   style={{ flex: 1 }}
+  isActive={!!permission?.granted}
   onVin={({ vin, source, info }) => console.log(vin, source, info.make, info.modelYears)}
 />;
 
@@ -27,11 +28,54 @@ decodeVin('WVWZZZ1KZ8W123456');
 
 | API | What |
 | --- | --- |
-| `<VinCameraView>` | Camera preview. `onVin` fires once per VIN when it is confirmed. Props: `isActive`, `torch`, `zoom`, `showOverlay` (live boxes, on by default), `overlayStyle` (box and label colours, widths and font size), `region` (scan only inside `{ x, y, width, height }`, fractions of the view) and `showRegion` (dim outside it), `showFps` (frames scanned per second) and `mockImage` (scan a still image instead of the camera, for simulators and demos; a URI or a `require()`d asset), `scansBarcodes`, `scansText`, `onError` |
-| `scanImage(uri)` | VINs in a photo |
+| `<VinCameraView>` | Camera preview. `onVin` fires once per VIN when it is confirmed. Props: `isActive`, `torch`, `zoom`, `throttle` (minimum milliseconds between scanned frames, 100 by default), `showOverlay` (live boxes, on by default), `overlayStyle` (box and label colours, widths and font size), `region` (scan only inside `{ x, y, width, height }`, fractions of the view) and `showRegion` (dim outside it), `showFps` (frames scanned per second) and `mockImage` (scan a still image instead of the camera, for simulators and demos; a URI or a `require()`d asset), `scansBarcodes`, `scansText`, `onError` |
+| `scanImage(uri)` | VINs in a photo (PRO) |
 | `decodeVin(vin)` | Offline decoding: region, country, make, manufacturer, vehicle type, model years, plant, serial, check digit |
 | `isValidVin(vin)` | 17 valid characters, with a valid check digit where one is required |
 | `findVins(text)` | VINs in any text |
+| `useCameraPermissions()`, `getCameraPermissionsAsync()`, `requestCameraPermissionsAsync()` | Camera permission, the same API as `expo-camera` |
+| `toViewRect(box, frame, view)` | Converts a result's `box` (fractions of the frame) to view coordinates, for drawing your own overlay: `toViewRect(result.box, result, { width, height })` |
+| `setTelemetryEnabled(enabled)` | Turns runtime telemetry on or off |
+
+Camera results carry `box` (where the VIN was, as fractions of the upright frame) and `frameWidth` and `frameHeight`. Photo results carry them when the VIN was found in the photo's own orientation.
+
+Errors have a `code`: `ERR_CAMERA`, `ERR_FILE`, `ERR_DATA` or `ERR_LICENSE_REQUIRED`.
+
+## Licensing
+
+Development builds are debug builds, simulators and emulators, TestFlight and ad-hoc builds. Every feature works in them.
+
+Without a key, release builds fall back quietly and never crash:
+
+- live scanning, `onVin` and offline decoding keep working
+- the default throttle, styling and full frame are used
+- the overlay and scan region dimming are always shown
+- torch and zoom stay off
+- `scanImage` rejects with `ERR_LICENSE_REQUIRED`
+- the camera view shows "VIN: functionality is limited", and each disabled feature is logged once
+
+Get a key at [vin.parkr.app](https://vin.parkr.app).
+
+Add the key with the config plugin:
+
+```json
+["react-native-vin", { "licenseKey": "eyJ2Ijox..." }]
+```
+
+Without Expo prebuild, add `VinLicenseKey` (String) to `Info.plist`, and to `AndroidManifest.xml`:
+
+```xml
+<meta-data android:name="app.parkr.vin.LICENSE_KEY" android:value="eyJ2Ijox..." />
+```
+
+The JavaScript and bridge code in this repository is MIT licensed. The bundled VinKit native SDK is licensed under the [Parkr VIN SDK License Agreement](SDK-LICENSE.md). Third-party data: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Telemetry
+
+The SDK sends small anonymous reports to `vin.parkr.app`. They never contain device or user identifiers, images or VINs.
+
+- **Build time:** when the app is built (Expo prebuild, Gradle, CocoaPods), it sends the app id, platform, build type, versions and license state. Set `DO_NOT_TRACK=1` or `VIN_TELEMETRY=0` in the build environment to turn it off.
+- **Runtime:** at most once a day per device, the app sends its app id and version, platform, OS and SDK versions, build type, license state and the names of disabled PRO features. Change it with `setTelemetryEnabled(false)` or the plugin's `telemetry` option.
 
 ## Development
 
