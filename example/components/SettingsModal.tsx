@@ -65,7 +65,7 @@ function ColorRow({ label, value, onChange }: { label: string; value: string; on
 }
 
 export function SettingsModal({ visible, onClose }: Props) {
-  const { settings, setSettings, overlay, setOverlay } = useVinSettings();
+  const { settings, setSettings, restrictRegion, setRestrictRegion, overlay, setOverlay } = useVinSettings();
   const update = <K extends keyof OverlaySettings>(key: K) => (value: OverlaySettings[K]) =>
     setOverlay({ ...overlay, [key]: value });
 
@@ -95,6 +95,8 @@ export function SettingsModal({ visible, onClose }: Props) {
               value={settings.singleScan}
               onChange={(singleScan) => setSettings({ ...settings, singleScan })}
             />
+            <SwitchRow label="Restrict scan area" value={restrictRegion} onChange={setRestrictRegion} />
+            <SwitchRow label="Dim outside scan area" value={overlay.showRegion} onChange={update('showRegion')} />
 
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Overlay</Text>

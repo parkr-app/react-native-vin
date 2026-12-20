@@ -1,7 +1,7 @@
 import { requireNativeViewManager } from 'expo-modules-core';
 import { useMemo } from 'react';
 import { processColor, type ColorValue, type StyleProp, type ViewStyle } from 'react-native';
-import type { VinCameraError, VinOverlayStyle, VinResult } from './types';
+import type { BoundingBox, VinCameraError, VinOverlayStyle, VinResult } from './types';
 
 export type VinCameraViewProps = {
   style?: StyleProp<ViewStyle>;
@@ -10,6 +10,8 @@ export type VinCameraViewProps = {
   zoom?: number;
   showOverlay?: boolean;
   overlayStyle?: VinOverlayStyle;
+  region?: BoundingBox;
+  showRegion?: boolean;
   scansBarcodes?: boolean;
   scansText?: boolean;
   onVin?: (result: VinResult) => void;
@@ -52,6 +54,7 @@ export function VinCameraView({
   zoom = 1,
   showOverlay = true,
   overlayStyle,
+  showRegion = true,
   scansBarcodes = true,
   scansText = true,
   onVin,
@@ -67,6 +70,7 @@ export function VinCameraView({
       zoom={zoom}
       showOverlay={showOverlay}
       overlayStyle={nativeOverlayStyle}
+      showRegion={showRegion}
       scansBarcodes={scansBarcodes}
       scansText={scansText}
       onVin={onVin ? (event) => onVin(event.nativeEvent) : undefined}

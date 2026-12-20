@@ -12,11 +12,12 @@ import { toOverlayStyle, useVinSettings } from '../contexts/VinSettingsContext';
 const ZOOM_LEVELS = [1, 2, 3, 5];
 const KEEP_AWAKE_TAG = 'scan';
 const MAX_RECENT = 4;
+const SCAN_REGION = { x: 0.05, y: 0.12, width: 0.9, height: 0.25 };
 
 export default function ScanScreen() {
   const { top, bottom } = useSafeAreaInsets();
   const isFocused = useIsFocused();
-  const { settings, overlay } = useVinSettings();
+  const { settings, restrictRegion, overlay } = useVinSettings();
   const overlayStyle = useMemo(() => toOverlayStyle(overlay), [overlay]);
   const [showSettings, setShowSettings] = useState(false);
   const [recent, setRecent] = useState<VinResult[]>([]);
@@ -77,6 +78,8 @@ export default function ScanScreen() {
         zoom={zoom}
         scansText={settings.scansText}
         scansBarcodes={settings.scansBarcodes}
+        region={restrictRegion ? SCAN_REGION : undefined}
+        showRegion={overlay.showRegion}
         showOverlay={overlay.showOverlay}
         overlayStyle={overlayStyle}
         onVin={onVin}

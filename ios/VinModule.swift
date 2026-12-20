@@ -41,6 +41,8 @@ public class VinModule: Module {
       Prop("torch") { (view: VinExpoView, value: Bool) in view.camera.torch = value }
       Prop("zoom") { (view: VinExpoView, value: Double) in view.camera.zoom = value }
       Prop("showOverlay") { (view: VinExpoView, value: Bool) in view.camera.showOverlay = value }
+      Prop("region") { (view: VinExpoView, value: RegionRecord?) in view.camera.region = value?.rect }
+      Prop("showRegion") { (view: VinExpoView, value: Bool) in view.camera.showRegion = value }
       Prop("overlayStyle") { (view: VinExpoView, value: OverlayStyleRecord?) in
         view.camera.overlayStyle = value?.style ?? VinOverlayStyle()
       }
@@ -102,5 +104,18 @@ struct OverlayStyleRecord: Record {
       blue: CGFloat(argb & 0xFF) / 255,
       alpha: CGFloat((argb >> 24) & 0xFF) / 255
     )
+  }
+}
+
+struct RegionRecord: Record {
+  @Field var x: Double = 0
+  @Field var y: Double = 0
+  @Field var width: Double = 0
+  @Field var height: Double = 0
+
+  init() {}
+
+  var rect: CGRect? {
+    width > 0 && height > 0 ? CGRect(x: x, y: y, width: width, height: height) : nil
   }
 }

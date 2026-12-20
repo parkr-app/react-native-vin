@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS: ScanSettings = {
 
 export type OverlaySettings = {
   showOverlay: boolean;
+  showRegion: boolean;
   boxColor: string;
   boxBorderWidth: number;
   boxCornerRadius: number;
@@ -26,6 +27,7 @@ export type OverlaySettings = {
 
 export const DEFAULT_OVERLAY: OverlaySettings = {
   showOverlay: true,
+  showRegion: true,
   boxColor: '#FFD60A',
   boxBorderWidth: 3,
   boxCornerRadius: 6,
@@ -35,13 +37,15 @@ export const DEFAULT_OVERLAY: OverlaySettings = {
   showLabel: true,
 };
 
-export function toOverlayStyle({ showOverlay, ...style }: OverlaySettings): VinOverlayStyle {
+export function toOverlayStyle({ showOverlay, showRegion, ...style }: OverlaySettings): VinOverlayStyle {
   return style;
 }
 
 type VinSettingsContextValue = {
   settings: ScanSettings;
   setSettings: (settings: ScanSettings) => void;
+  restrictRegion: boolean;
+  setRestrictRegion: (restrictRegion: boolean) => void;
   overlay: OverlaySettings;
   setOverlay: (overlay: OverlaySettings) => void;
 };
@@ -50,9 +54,12 @@ const VinSettingsContext = createContext<VinSettingsContextValue | null>(null);
 
 export function VinSettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [restrictRegion, setRestrictRegion] = useState(false);
   const [overlay, setOverlay] = useState(DEFAULT_OVERLAY);
   return (
-    <VinSettingsContext.Provider value={{ settings, setSettings, overlay, setOverlay }}>
+    <VinSettingsContext.Provider
+      value={{ settings, setSettings, restrictRegion, setRestrictRegion, overlay, setOverlay }}
+    >
       {children}
     </VinSettingsContext.Provider>
   );

@@ -2,6 +2,7 @@ package app.parkr.vin.reactnative
 
 import android.Manifest
 import android.content.Context
+import android.graphics.RectF
 import app.parkr.vin.Vin
 import app.parkr.vin.VinCameraView
 import app.parkr.vin.VinError
@@ -45,6 +46,8 @@ class VinModule : Module() {
       Prop("torch") { view: VinExpoView, value: Boolean -> view.camera.torch = value }
       Prop("zoom") { view: VinExpoView, value: Double -> view.camera.zoom = value }
       Prop("showOverlay") { view: VinExpoView, value: Boolean -> view.camera.showOverlay = value }
+      Prop("region") { view: VinExpoView, value: RegionRecord? -> view.camera.region = value?.toRect() }
+      Prop("showRegion") { view: VinExpoView, value: Boolean -> view.camera.showRegion = value }
       Prop("overlayStyle") { view: VinExpoView, value: OverlayStyleRecord? ->
         view.camera.overlayStyle = value?.toStyle() ?: VinOverlayStyle()
       }
@@ -93,4 +96,14 @@ class OverlayStyleRecord(
       showLabel = showLabel ?: defaults.showLabel,
     )
   }
+}
+
+class RegionRecord(
+  @Field val x: Double = 0.0,
+  @Field val y: Double = 0.0,
+  @Field val width: Double = 0.0,
+  @Field val height: Double = 0.0,
+) : Record {
+  fun toRect(): RectF? =
+    if (width > 0 && height > 0) RectF(x.toFloat(), y.toFloat(), (x + width).toFloat(), (y + height).toFloat()) else null
 }
