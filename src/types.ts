@@ -1,3 +1,5 @@
+import type { ColorValue } from 'react-native';
+
 export type VinSource = 'barcode' | 'text';
 
 export type VinInfo = {
@@ -28,4 +30,14 @@ export type VinResult = {
 export type VinCameraError = {
   code: string;
   message: string;
+};
+
+export type VinOverlayStyle = {
+  boxColor?: ColorValue;
+  boxBorderWidth?: number;
+  boxCornerRadius?: number;
+  labelBackgroundColor?: ColorValue;
+  labelTextColor?: ColorValue;
+  labelFontSize?: number;
+  showLabel?: boolean;
 };

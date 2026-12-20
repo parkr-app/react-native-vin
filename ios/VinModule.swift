@@ -41,6 +41,9 @@ public class VinModule: Module {
       Prop("torch") { (view: VinExpoView, value: Bool) in view.camera.torch = value }
       Prop("zoom") { (view: VinExpoView, value: Double) in view.camera.zoom = value }
       Prop("showOverlay") { (view: VinExpoView, value: Bool) in view.camera.showOverlay = value }
+      Prop("overlayStyle") { (view: VinExpoView, value: OverlayStyleRecord?) in
+        view.camera.overlayStyle = value?.style ?? VinOverlayStyle()
+      }
       Prop("scansBarcodes") { (view: VinExpoView, value: Bool) in view.camera.scansBarcodes = value }
       Prop("scansText") { (view: VinExpoView, value: Bool) in view.camera.scansText = value }
       Events("onVin", "onError")
@@ -64,5 +67,40 @@ final class VinExpoView: ExpoView {
   override func layoutSubviews() {
     super.layoutSubviews()
     camera.frame = bounds
+  }
+}
+
+struct OverlayStyleRecord: Record {
+  @Field var boxColor: Double?
+  @Field var boxBorderWidth: Double?
+  @Field var boxCornerRadius: Double?
+  @Field var labelBackgroundColor: Double?
+  @Field var labelTextColor: Double?
+  @Field var labelFontSize: Double?
+  @Field var showLabel: Bool?
+
+  init() {}
+
+  var style: VinOverlayStyle {
+    var style = VinOverlayStyle()
+    style.boxColor = Self.color(boxColor) ?? style.boxColor
+    style.boxBorderWidth = boxBorderWidth.map { CGFloat($0) } ?? style.boxBorderWidth
+    style.boxCornerRadius = boxCornerRadius.map { CGFloat($0) } ?? style.boxCornerRadius
+    style.labelBackgroundColor = Self.color(labelBackgroundColor)
+    style.labelTextColor = Self.color(labelTextColor) ?? style.labelTextColor
+    style.labelFontSize = labelFontSize.map { CGFloat($0) } ?? style.labelFontSize
+    style.showLabel = showLabel ?? style.showLabel
+    return style
+  }
+
+  private static func color(_ value: Double?) -> UIColor? {
+    guard let value else { return nil }
+    let argb = UInt32(truncatingIfNeeded: Int64(value))
+    return UIColor(
+      red: CGFloat((argb >> 16) & 0xFF) / 255,
+      green: CGFloat((argb >> 8) & 0xFF) / 255,
+      blue: CGFloat(argb & 0xFF) / 255,
+      alpha: CGFloat((argb >> 24) & 0xFF) / 255
+    )
   }
 }

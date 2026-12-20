@@ -1,9 +1,10 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { StatusBar } from 'expo-status-bar';
+import { VinSettingsProvider } from '../contexts/VinSettingsContext';
 
 export default function RootLayout() {
   return (
-    <>
+    <VinSettingsProvider>
       <StatusBar style="light" />
       <NativeTabs tintColor="#FFD60A">
         <NativeTabs.Trigger name="index">
@@ -23,6 +24,6 @@ export default function RootLayout() {
           <NativeTabs.Trigger.Label>Decode</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>
       </NativeTabs>
-    </>
+    </VinSettingsProvider>
   );
 }

@@ -5,6 +5,7 @@ import android.content.Context
 import app.parkr.vin.Vin
 import app.parkr.vin.VinCameraView
 import app.parkr.vin.VinError
+import app.parkr.vin.VinOverlayStyle
 import app.parkr.vin.toMap
 import expo.modules.interfaces.permissions.Permissions
 import expo.modules.kotlin.AppContext
@@ -12,6 +13,8 @@ import expo.modules.kotlin.Promise
 import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import expo.modules.kotlin.records.Field
+import expo.modules.kotlin.records.Record
 import expo.modules.kotlin.viewevent.EventDispatcher
 import expo.modules.kotlin.views.ExpoView
 
@@ -42,6 +45,9 @@ class VinModule : Module() {
       Prop("torch") { view: VinExpoView, value: Boolean -> view.camera.torch = value }
       Prop("zoom") { view: VinExpoView, value: Double -> view.camera.zoom = value }
       Prop("showOverlay") { view: VinExpoView, value: Boolean -> view.camera.showOverlay = value }
+      Prop("overlayStyle") { view: VinExpoView, value: OverlayStyleRecord? ->
+        view.camera.overlayStyle = value?.toStyle() ?: VinOverlayStyle()
+      }
       Prop("scansBarcodes") { view: VinExpoView, value: Boolean -> view.camera.scansBarcodes = value }
       Prop("scansText") { view: VinExpoView, value: Boolean -> view.camera.scansText = value }
       Events("onVin", "onError")
@@ -63,5 +69,28 @@ class VinExpoView(context: Context, appContext: AppContext) : ExpoView(context, 
     camera.onVin = { onVin(it.toMap()) }
     camera.onError = { onError(mapOf("code" to it.code.value, "message" to (it.message ?: ""))) }
     addView(camera, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+  }
+}
+
+class OverlayStyleRecord(
+  @Field val boxColor: Double? = null,
+  @Field val boxBorderWidth: Double? = null,
+  @Field val boxCornerRadius: Double? = null,
+  @Field val labelBackgroundColor: Double? = null,
+  @Field val labelTextColor: Double? = null,
+  @Field val labelFontSize: Double? = null,
+  @Field val showLabel: Boolean? = null,
+) : Record {
+  fun toStyle(): VinOverlayStyle {
+    val defaults = VinOverlayStyle()
+    return VinOverlayStyle(
+      boxColor = boxColor?.toLong()?.toInt() ?: defaults.boxColor,
+      boxBorderWidth = boxBorderWidth?.toFloat() ?: defaults.boxBorderWidth,
+      boxCornerRadius = boxCornerRadius?.toFloat() ?: defaults.boxCornerRadius,
+      labelBackgroundColor = labelBackgroundColor?.toLong()?.toInt(),
+      labelTextColor = labelTextColor?.toLong()?.toInt() ?: defaults.labelTextColor,
+      labelFontSize = labelFontSize?.toFloat() ?: defaults.labelFontSize,
+      showLabel = showLabel ?: defaults.showLabel,
+    )
   }
 }

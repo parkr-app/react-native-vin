@@ -2450,6 +2450,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-native-community/slider@npm:5.2.1":
+  version: 5.2.1
+  resolution: "@react-native-community/slider@npm:5.2.1"
+  checksum: 966ce08eeaaf280f199dee0f5943894cc4d40e870afd765b5b04ed26b6c3d5aa2e9ea0600de66d41f682cb7ee7afae55a81bae6832b8bb92ab9c11f0354f3aa9
+  languageName: node
+  linkType: hard
+
 "@react-native/asset-utils@npm:0.88.2":
   version: 0.88.2
   resolution: "@react-native/asset-utils@npm:0.88.2"
@@ -5775,6 +5782,7 @@ __metadata:
   resolution: "react-native-vin-example@workspace:example"
   dependencies:
     "@expo/vector-icons": ^15.0.2
+    "@react-native-community/slider": 5.2.1
     "@types/react": ~19.3.0
     expo: ~58.1.4
     expo-asset: ~58.0.21

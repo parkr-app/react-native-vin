@@ -1,18 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useIsFocused } from 'expo-router';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { VinCameraView, requestCameraPermission, type VinResult } from 'react-native-vin';
+import { SettingsModal } from '../components/SettingsModal';
 import { VinInfoCard } from '../components/VinInfoCard';
+import { toOverlayStyle, useVinSettings } from '../contexts/VinSettingsContext';
 
 const ZOOM_LEVELS = [1, 2, 3, 5];
 const KEEP_AWAKE_TAG = 'scan';
+const MAX_RECENT = 4;
 
 export default function ScanScreen() {
   const { top, bottom } = useSafeAreaInsets();
   const isFocused = useIsFocused();
+  const { settings, overlay } = useVinSettings();
+  const overlayStyle = useMemo(() => toOverlayStyle(overlay), [overlay]);
+  const [showSettings, setShowSettings] = useState(false);
+  const [recent, setRecent] = useState<VinResult[]>([]);
   const [granted, setGranted] = useState<boolean | null>(null);
   const [result, setResult] = useState<VinResult | null>(null);
   const [torch, setTorch] = useState(false);
@@ -23,6 +30,18 @@ export default function ScanScreen() {
   useEffect(() => {
     requestCameraPermission().then(setGranted);
   }, []);
+
+  useEffect(() => {
+    setRecent([]);
+  }, [settings.singleScan]);
+
+  const onVin = (found: VinResult) => {
+    if (settings.singleScan) {
+      setResult(found);
+      return;
+    }
+    setRecent((current) => [found, ...current.filter((r) => r.vin !== found.vin)].slice(0, MAX_RECENT));
+  };
 
   useEffect(() => {
     if (!scanning) return;
@@ -41,6 +60,10 @@ export default function ScanScreen() {
         <Pressable style={styles.primaryButton} onPress={() => Linking.openSettings()}>
           <Text style={styles.primaryButtonText}>Open Settings</Text>
         </Pressable>
+        <Pressable style={styles.secondaryButton} onPress={() => setShowSettings(true)}>
+          <Text style={styles.secondaryButtonText}>Settings</Text>
+        </Pressable>
+        <SettingsModal visible={showSettings} onClose={() => setShowSettings(false)} />
       </View>
     );
   }
@@ -52,11 +75,18 @@ export default function ScanScreen() {
         isActive={scanning}
         torch={torch}
         zoom={zoom}
-        onVin={setResult}
+        scansText={settings.scansText}
+        scansBarcodes={settings.scansBarcodes}
+        showOverlay={overlay.showOverlay}
+        overlayStyle={overlayStyle}
+        onVin={onVin}
         onError={(e) => setError(`${e.code}: ${e.message}`)}
       />
 
       <View style={[styles.sideBar, { top: top + 8 }]}>
+        <Pressable style={styles.chip} onPress={() => setShowSettings(true)} accessibilityLabel="Settings">
+          <Ionicons name="settings-sharp" size={20} color="white" />
+        </Pressable>
         {ZOOM_LEVELS.map((level) => (
           <Pressable
             key={level}
@@ -81,6 +111,19 @@ export default function ScanScreen() {
             <Text style={styles.primaryButtonText}>Scan again</Text>
           </Pressable>
         </View>
+      ) : recent.length > 0 ? (
+        <View style={[styles.readout, { bottom: bottom + 16 }]}>
+          {recent.map((r) => (
+            <Pressable key={r.vin} style={styles.readoutRow} onPress={() => setResult(r)}>
+              <Text style={styles.readoutVin} numberOfLines={1}>
+                {r.vin}
+              </Text>
+              <Text style={styles.readoutMake} numberOfLines={1}>
+                {r.info.make ?? r.info.country ?? ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
       ) : (
         <View style={[styles.bottomBar, { bottom: bottom + 16 }]} pointerEvents="none">
           <Text style={error ? styles.error : styles.hint} numberOfLines={2}>
@@ -88,6 +131,8 @@ export default function ScanScreen() {
           </Text>
         </View>
       )}
+
+      <SettingsModal visible={showSettings} onClose={() => setShowSettings(false)} />
     </View>
   );
 }
@@ -98,6 +143,20 @@ const styles = StyleSheet.create({
   permissionText: { color: 'white', textAlign: 'center', marginBottom: 16 },
   primaryButton: { backgroundColor: '#FFD60A', borderRadius: 10, paddingHorizontal: 20, paddingVertical: 12, alignItems: 'center' },
   primaryButtonText: { color: '#1C1C1E', fontWeight: '700' },
+  secondaryButton: { marginTop: 12, paddingHorizontal: 20, paddingVertical: 12 },
+  secondaryButtonText: { color: 'white', fontWeight: '600' },
+  readout: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    backgroundColor: 'rgba(17,24,39,0.85)',
+    borderRadius: 12,
+    padding: 12,
+    gap: 8,
+  },
+  readoutRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  readoutVin: { color: 'white', fontSize: 15, fontWeight: '700', fontFamily: 'Menlo', flexShrink: 0 },
+  readoutMake: { color: '#9CA3AF', fontSize: 14, flex: 1, textAlign: 'right' },
   sideBar: { position: 'absolute', right: 16, gap: 8 },
   chip: {
     width: 44,

@@ -27,7 +27,7 @@ decodeVin('WVWZZZ1KZ8W123456');
 
 | API | What |
 | --- | --- |
-| `<VinCameraView>` | Camera preview. `onVin` fires once per VIN when it is confirmed. Props: `isActive`, `torch`, `zoom`, `showOverlay` (live boxes, on by default), `scansBarcodes`, `scansText`, `onError` |
+| `<VinCameraView>` | Camera preview. `onVin` fires once per VIN when it is confirmed. Props: `isActive`, `torch`, `zoom`, `showOverlay` (live boxes, on by default), `overlayStyle` (box and label colours, widths and font size), `scansBarcodes`, `scansText`, `onError` |
 | `scanImage(uri)` | VINs in a photo |
 | `decodeVin(vin)` | Offline decoding: region, country, make, manufacturer, vehicle type, model years, plant, serial, check digit |
 | `isValidVin(vin)` | 17 valid characters, with a valid check digit where one is required |
