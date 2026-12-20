@@ -15,3 +15,5 @@ Photos from Wikimedia Commons, resized to at most 1280 px wide. Each keeps its o
 | gm-plate.jpg | [Gmcvin.jpg](https://commons.wikimedia.org/wiki/File:Gmcvin.jpg) | A62dave | CC BY-SA 3.0 |
 
 `honda-sticker.jpg` was rendered for this project and uses the public sample VIN 1HGCM82633A004352.
+
+`../mock/jincheng-phone.jpg`, the test image used instead of the camera, is jincheng.jpg placed on a blurred copy of itself, under the same licence.

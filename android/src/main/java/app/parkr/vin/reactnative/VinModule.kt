@@ -48,6 +48,8 @@ class VinModule : Module() {
       Prop("showOverlay") { view: VinExpoView, value: Boolean -> view.camera.showOverlay = value }
       Prop("region") { view: VinExpoView, value: RegionRecord? -> view.camera.region = value?.toRect() }
       Prop("showRegion") { view: VinExpoView, value: Boolean -> view.camera.showRegion = value }
+      Prop("showFps") { view: VinExpoView, value: Boolean -> view.camera.showFps = value }
+      Prop("mockImage") { view: VinExpoView, value: String? -> view.camera.mockImage = value }
       Prop("overlayStyle") { view: VinExpoView, value: OverlayStyleRecord? ->
         view.camera.overlayStyle = value?.toStyle() ?: VinOverlayStyle()
       }

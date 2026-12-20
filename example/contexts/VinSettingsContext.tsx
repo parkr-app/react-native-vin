@@ -13,6 +13,8 @@ export const DEFAULT_SETTINGS: ScanSettings = {
   singleScan: true,
 };
 
+export const MOCK_CAMERA_IMAGE = require('../assets/mock/jincheng-phone.jpg');
+
 export type OverlaySettings = {
   showOverlay: boolean;
   showRegion: boolean;
@@ -46,6 +48,10 @@ type VinSettingsContextValue = {
   setSettings: (settings: ScanSettings) => void;
   restrictRegion: boolean;
   setRestrictRegion: (restrictRegion: boolean) => void;
+  showFps: boolean;
+  setShowFps: (showFps: boolean) => void;
+  mockCamera: boolean;
+  setMockCamera: (mockCamera: boolean) => void;
   overlay: OverlaySettings;
   setOverlay: (overlay: OverlaySettings) => void;
 };
@@ -55,10 +61,23 @@ const VinSettingsContext = createContext<VinSettingsContextValue | null>(null);
 export function VinSettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [restrictRegion, setRestrictRegion] = useState(false);
+  const [showFps, setShowFps] = useState(false);
+  const [mockCamera, setMockCamera] = useState(false);
   const [overlay, setOverlay] = useState(DEFAULT_OVERLAY);
   return (
     <VinSettingsContext.Provider
-      value={{ settings, setSettings, restrictRegion, setRestrictRegion, overlay, setOverlay }}
+      value={{
+        settings,
+        setSettings,
+        restrictRegion,
+        setRestrictRegion,
+        showFps,
+        setShowFps,
+        mockCamera,
+        setMockCamera,
+        overlay,
+        setOverlay,
+      }}
     >
       {children}
     </VinSettingsContext.Provider>

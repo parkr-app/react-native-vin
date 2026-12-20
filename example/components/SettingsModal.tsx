@@ -65,7 +65,18 @@ function ColorRow({ label, value, onChange }: { label: string; value: string; on
 }
 
 export function SettingsModal({ visible, onClose }: Props) {
-  const { settings, setSettings, restrictRegion, setRestrictRegion, overlay, setOverlay } = useVinSettings();
+  const {
+    settings,
+    setSettings,
+    restrictRegion,
+    setRestrictRegion,
+    showFps,
+    setShowFps,
+    mockCamera,
+    setMockCamera,
+    overlay,
+    setOverlay,
+  } = useVinSettings();
   const update = <K extends keyof OverlaySettings>(key: K) => (value: OverlaySettings[K]) =>
     setOverlay({ ...overlay, [key]: value });
 
@@ -95,8 +106,10 @@ export function SettingsModal({ visible, onClose }: Props) {
               value={settings.singleScan}
               onChange={(singleScan) => setSettings({ ...settings, singleScan })}
             />
+            <SwitchRow label="Show FPS" value={showFps} onChange={setShowFps} />
             <SwitchRow label="Restrict scan area" value={restrictRegion} onChange={setRestrictRegion} />
             <SwitchRow label="Dim outside scan area" value={overlay.showRegion} onChange={update('showRegion')} />
+            <SwitchRow label="Use test image instead of camera" value={mockCamera} onChange={setMockCamera} />
 
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Overlay</Text>

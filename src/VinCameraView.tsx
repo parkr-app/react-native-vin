@@ -1,6 +1,6 @@
 import { requireNativeViewManager } from 'expo-modules-core';
 import { useMemo } from 'react';
-import { processColor, type ColorValue, type StyleProp, type ViewStyle } from 'react-native';
+import { Image, processColor, type ColorValue, type StyleProp, type ViewStyle } from 'react-native';
 import type { BoundingBox, VinCameraError, VinOverlayStyle, VinResult } from './types';
 
 export type VinCameraViewProps = {
@@ -12,6 +12,8 @@ export type VinCameraViewProps = {
   overlayStyle?: VinOverlayStyle;
   region?: BoundingBox;
   showRegion?: boolean;
+  showFps?: boolean;
+  mockImage?: string | number;
   scansBarcodes?: boolean;
   scansText?: boolean;
   onVin?: (result: VinResult) => void;
@@ -24,8 +26,9 @@ type NativeOverlayStyle = Omit<VinOverlayStyle, 'boxColor' | 'labelBackgroundCol
   labelTextColor?: number;
 };
 
-type NativeProps = Omit<VinCameraViewProps, 'onVin' | 'onError' | 'overlayStyle'> & {
+type NativeProps = Omit<VinCameraViewProps, 'onVin' | 'onError' | 'overlayStyle' | 'mockImage'> & {
   overlayStyle?: NativeOverlayStyle;
+  mockImage?: string;
   onVin?: (event: { nativeEvent: VinResult }) => void;
   onError?: (event: { nativeEvent: VinCameraError }) => void;
 };
@@ -36,6 +39,12 @@ function toNativeColor(color: ColorValue | undefined): number | undefined {
   if (color == null) return undefined;
   const processed = processColor(color);
   return typeof processed === 'number' ? processed : undefined;
+}
+
+function resolveImageUri(source: string | number | undefined): string | undefined {
+  if (source == null) return undefined;
+  if (typeof source === 'string') return source;
+  return Image.resolveAssetSource(source)?.uri;
 }
 
 function toNativeOverlayStyle(style: VinOverlayStyle | undefined): NativeOverlayStyle | undefined {
@@ -55,6 +64,8 @@ export function VinCameraView({
   showOverlay = true,
   overlayStyle,
   showRegion = true,
+  showFps = false,
+  mockImage,
   scansBarcodes = true,
   scansText = true,
   onVin,
@@ -71,6 +82,8 @@ export function VinCameraView({
       showOverlay={showOverlay}
       overlayStyle={nativeOverlayStyle}
       showRegion={showRegion}
+      showFps={showFps}
+      mockImage={resolveImageUri(mockImage)}
       scansBarcodes={scansBarcodes}
       scansText={scansText}
       onVin={onVin ? (event) => onVin(event.nativeEvent) : undefined}
