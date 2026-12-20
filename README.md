@@ -45,7 +45,7 @@ On iOS add `pod 'VinKit', :path => "#{ENV['VIN_CORE_DIR']}/ios"` to the app's Po
 
 ## Example
 
-The [`example/`](example) app uses the same tab layout as the ALPR example: Scan (live camera with zoom, torch, live boxes and a photo button), Upload, Examples (sample photos from Wikimedia Commons, credited in `example/assets/examples/CREDITS.md`) and Decode for typed or pasted VINs. It builds the core from a `vin-core` checkout next to this repo; set `VIN_CORE_DIR` to use another one.
+The [`example/`](example) app uses the same tab layout as the ALPR example: Scan (live camera with zoom, torch and live boxes), Upload, Examples (sample photos from Wikimedia Commons, credited in `example/assets/examples/CREDITS.md`) and Decode for typed or pasted VINs. It builds the core from a `vin-core` checkout next to this repo; set `VIN_CORE_DIR` to use another one.
 
 ```sh
 yarn install

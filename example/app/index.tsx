@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { useIsFocused, useRouter } from 'expo-router';
+import { useIsFocused } from 'expo-router';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { VinCameraView, requestCameraPermission, type VinResult } from 'react-native-vin';
-import { pickPhoto } from '../components/pickPhoto';
 import { VinInfoCard } from '../components/VinInfoCard';
 
 const ZOOM_LEVELS = [1, 2, 3, 5];
@@ -13,7 +12,6 @@ const KEEP_AWAKE_TAG = 'scan';
 
 export default function ScanScreen() {
   const { top, bottom } = useSafeAreaInsets();
-  const router = useRouter();
   const isFocused = useIsFocused();
   const [granted, setGranted] = useState<boolean | null>(null);
   const [result, setResult] = useState<VinResult | null>(null);
@@ -33,11 +31,6 @@ export default function ScanScreen() {
       deactivateKeepAwake(KEEP_AWAKE_TAG);
     };
   }, [scanning]);
-
-  const openPhoto = async () => {
-    const uri = await pickPhoto();
-    if (uri) router.navigate({ pathname: '/upload', params: { uri } });
-  };
 
   if (granted === null) return <View style={styles.container} />;
 
@@ -89,13 +82,10 @@ export default function ScanScreen() {
           </Pressable>
         </View>
       ) : (
-        <View style={[styles.bottomBar, { bottom: bottom + 16 }]} pointerEvents="box-none">
+        <View style={[styles.bottomBar, { bottom: bottom + 16 }]} pointerEvents="none">
           <Text style={error ? styles.error : styles.hint} numberOfLines={2}>
             {error ?? 'Point at a VIN label or barcode'}
           </Text>
-          <Pressable style={styles.photoButton} onPress={openPhoto} accessibilityRole="button" accessibilityLabel="Pick a photo">
-            <Ionicons name="image-outline" size={28} color="#111827" />
-          </Pressable>
         </View>
       )}
     </View>
@@ -120,17 +110,9 @@ const styles = StyleSheet.create({
   chipActive: { backgroundColor: '#FFD60A' },
   chipText: { color: 'white', fontWeight: '600' },
   chipTextActive: { color: '#1C1C1E' },
-  bottomBar: { position: 'absolute', left: 16, right: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  hint: { flex: 1, color: 'white', fontWeight: '600', textShadowColor: 'black', textShadowRadius: 4 },
-  error: { flex: 1, color: '#F87171', fontWeight: '600' },
-  photoButton: {
-    width: 64,
-    height: 64,
-    borderRadius: 999,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FFD60A',
-  },
+  bottomBar: { position: 'absolute', left: 16, right: 16, alignItems: 'center' },
+  hint: { color: 'white', fontWeight: '600', textAlign: 'center', textShadowColor: 'black', textShadowRadius: 4 },
+  error: { color: '#F87171', fontWeight: '600', textAlign: 'center' },
   muted: { color: '#9CA3AF', textAlign: 'center' },
   sheet: {
     position: 'absolute',
