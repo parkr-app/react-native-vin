@@ -6,7 +6,7 @@ type VinNativeModule = {
   decode(vin: string): VinInfo | null;
   findInText(text: string): string[];
   scanImage(uri: string): Promise<VinResult[]>;
-  requestCameraPermissionsAsync(): Promise<boolean>;
+  requestCameraPermissionsAsync(): Promise<boolean | { granted?: boolean }>;
 };
 
 export const VinModule = requireNativeModule<VinNativeModule>('Vin');

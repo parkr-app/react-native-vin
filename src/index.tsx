@@ -21,6 +21,7 @@ export function scanImage(uri: string): Promise<VinResult[]> {
   return VinModule.scanImage(uri);
 }
 
-export function requestCameraPermission(): Promise<boolean> {
-  return VinModule.requestCameraPermissionsAsync();
+export async function requestCameraPermission(): Promise<boolean> {
+  const response = await VinModule.requestCameraPermissionsAsync();
+  return typeof response === 'boolean' ? response : response?.granted === true;
 }

@@ -27,7 +27,7 @@ decodeVin('WVWZZZ1KZ8W123456');
 
 | API | What |
 | --- | --- |
-| `<VinCameraView>` | Camera preview. `onVin` fires once per VIN when it is confirmed. Props: `isActive`, `torch`, `scansBarcodes`, `scansText`, `onError` |
+| `<VinCameraView>` | Camera preview. `onVin` fires once per VIN when it is confirmed. Props: `isActive`, `torch`, `zoom`, `showOverlay` (live boxes, on by default), `scansBarcodes`, `scansText`, `onError` |
 | `scanImage(uri)` | VINs in a photo |
 | `decodeVin(vin)` | Offline decoding: region, country, make, manufacturer, vehicle type, model years, plant, serial, check digit |
 | `isValidVin(vin)` | 17 valid characters, with a valid check digit where one is required |
@@ -45,7 +45,7 @@ On iOS add `pod 'VinKit', :path => "#{ENV['VIN_CORE_DIR']}/ios"` to the app's Po
 
 ## Example
 
-The [`example/`](example) app has three tabs: a live camera scanner, a photo picker and a text field that decodes any VIN you type or paste. It builds the core from a `vin-core` checkout next to this repo; set `VIN_CORE_DIR` to use another one.
+The [`example/`](example) app uses the same tab layout as the ALPR example: Scan (live camera with zoom, torch, live boxes and a photo button), Upload, Examples (sample photos from Wikimedia Commons, credited in `example/assets/examples/CREDITS.md`) and Decode for typed or pasted VINs. It builds the core from a `vin-core` checkout next to this repo; set `VIN_CORE_DIR` to use another one.
 
 ```sh
 yarn install

@@ -6,6 +6,8 @@ export type VinCameraViewProps = {
   style?: StyleProp<ViewStyle>;
   isActive?: boolean;
   torch?: boolean;
+  zoom?: number;
+  showOverlay?: boolean;
   scansBarcodes?: boolean;
   scansText?: boolean;
   onVin?: (result: VinResult) => void;
@@ -22,6 +24,8 @@ const NativeView = requireNativeViewManager<NativeProps>('Vin');
 export function VinCameraView({
   isActive = true,
   torch = false,
+  zoom = 1,
+  showOverlay = true,
   scansBarcodes = true,
   scansText = true,
   onVin,
@@ -33,6 +37,8 @@ export function VinCameraView({
       {...rest}
       isActive={isActive}
       torch={torch}
+      zoom={zoom}
+      showOverlay={showOverlay}
       scansBarcodes={scansBarcodes}
       scansText={scansText}
       onVin={onVin ? (event) => onVin(event.nativeEvent) : undefined}

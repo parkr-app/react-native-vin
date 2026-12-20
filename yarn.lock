@@ -1401,6 +1401,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@expo-google-fonts/material-symbols@npm:^0.4.1":
+  version: 0.4.57
+  resolution: "@expo-google-fonts/material-symbols@npm:0.4.57"
+  checksum: d7d3dc0f252cab721aa4cbb3b4cd36c011cfa2071d06ad60f9770c069ceb6746ad2038f75be5b253ef1b17bd4256869f97413b410606e628bbb0836547f31518
+  languageName: node
+  linkType: hard
+
 "@expo/cli@npm:^58.1.26":
   version: 58.1.26
   resolution: "@expo/cli@npm:58.1.26"
@@ -1749,6 +1756,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@expo/metro-runtime@npm:^58.0.19":
+  version: 58.0.19
+  resolution: "@expo/metro-runtime@npm:58.0.19"
+  dependencies:
+    "@expo/log-box": ^58.0.16
+    anser: ^1.4.9
+    pretty-format: ^29.7.0
+    stacktrace-parser: ^0.1.10
+    whatwg-fetch: ^3.0.0
+  peerDependencies:
+    "@expo/log-box": ^58.0.16
+    expo: "*"
+    react: "*"
+    react-dom: "*"
+    react-native: "*"
+  peerDependenciesMeta:
+    react-dom:
+      optional: true
+  checksum: e1ed853ad6bdc1badd25031e7e49bac4a4c91414037827946e2bdfba17518adc8bafc532439536088ae84bb40664fdb5d27ecafe7179fea992b8a87dbfedd899
+  languageName: node
+  linkType: hard
+
 "@expo/metro@npm:~58.1.1":
   version: 58.1.1
   resolution: "@expo/metro@npm:58.1.1"
@@ -1928,6 +1957,17 @@ __metadata:
   version: 9.3.2
   resolution: "@expo/sudo-prompt@npm:9.3.2"
   checksum: 5db5385d7ecaadee7ef768c56ed882ae1b266e4c390325f36967382edefaf6cc2e7845b12b35a91d3ad83b05868548acefe8a015aef3a47d91a2cfc5a0a3cc84
+  languageName: node
+  linkType: hard
+
+"@expo/vector-icons@npm:^15.0.2":
+  version: 15.1.1
+  resolution: "@expo/vector-icons@npm:15.1.1"
+  peerDependencies:
+    expo-font: ">=14.0.4"
+    react: "*"
+    react-native: "*"
+  checksum: 0fadb6f6f3e26a0c68a247cfacc7f2996dfcbd8e97063c22436da6a1d2670e2d3d4774b4d98985703742a9a68b75ae89dbbe064cbc21e6b8c295f2d0eaad15d9
   languageName: node
   linkType: hard
 
@@ -2127,6 +2167,286 @@ __metadata:
   version: 0.154.0
   resolution: "@oxc-project/types@npm:0.154.0"
   checksum: 2c271e0c319d564b3610954ae8042101736a474119fe4918d279252e3b4c41f12d0942519476a4dd33c60721e395f643ce79bcd830a7ef91451e131e70d06ff3
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-collection@npm:1.2.4":
+  version: 1.2.4
+  resolution: "@radix-ui/react-collection@npm:1.2.4"
+  dependencies:
+    "@radix-ui/react-compose-refs": 1.1.7
+    "@radix-ui/react-context": 1.3.2
+    "@radix-ui/react-primitive": 2.2.4
+    "@radix-ui/react-slot": 1.5.4
+    "@radix-ui/react-use-layout-effect": 1.1.6
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: a0b37ffc1ee91e1c0e13f8d3f936c1c5dcbf7e4d9e3e2c85e640a5f27661f1ae47639e7574d69da8145bf87fb46ad17f7f5f7b0e5624af3fa61b4fee77eb9600
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-compose-refs@npm:1.1.7":
+  version: 1.1.7
+  resolution: "@radix-ui/react-compose-refs@npm:1.1.7"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 81dc15c3a457d3dff1aa2b0b6a6cd6d631fbc26d5383192ace4cbed340e320d2a98ee784d50411c0ed979b5c41cb1bb18fd86028df3ad83108cba544cb434b36
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-context@npm:1.3.2":
+  version: 1.3.2
+  resolution: "@radix-ui/react-context@npm:1.3.2"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 0e5ad917573bb72f10f28f50f1d3c543628bf092fb9ae927f0e09f4a121cecb899ffec0ab9810ef61caaba0e878f6f4a73429c7d956dd0a9bb15c548962736b0
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-direction@npm:1.2.2":
+  version: 1.2.2
+  resolution: "@radix-ui/react-direction@npm:1.2.2"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: f3f66cee57a6970725b82f46b0f3478cbd5f928d81add377266e447c1b342e89c96f39caddfcd6e070380b684b6d873de6866be338d95afd1e26aed8cc96df9e
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-id@npm:1.1.7":
+  version: 1.1.7
+  resolution: "@radix-ui/react-id@npm:1.1.7"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": 1.1.6
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: a33abcf59292c5272bde6a1949af306b51226da9eb65fe6339f5104226daef9d1227ba29ee820f5f7c1dc487704805c79a80ba220fedc086d6bf0ab33cac77e9
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-presence@npm:1.1.15":
+  version: 1.1.15
+  resolution: "@radix-ui/react-presence@npm:1.1.15"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": 1.1.6
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 7ece1e35e6b8ed23e751a04a19aaf12d216957eda6bbfde1d62dd6f0c3cdb90f5fbafde73f2dcc86e1ea2c84696ad632d547a8748c937d44a9d1811f43c051b2
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-primitive@npm:2.2.4":
+  version: 2.2.4
+  resolution: "@radix-ui/react-primitive@npm:2.2.4"
+  dependencies:
+    "@radix-ui/react-slot": 1.5.4
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: c3ab8b95a58079a6b61f472a469ef2642cb05030191883f4f84bd720b6ed1ad83464333f751b5b93390fe627384ce5fbdf267cdde7019225c090fb8242af4b07
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-roving-focus@npm:1.2.6":
+  version: 1.2.6
+  resolution: "@radix-ui/react-roving-focus@npm:1.2.6"
+  dependencies:
+    "@radix-ui/react-collection": 1.2.4
+    "@radix-ui/react-compose-refs": 1.1.7
+    "@radix-ui/react-context": 1.3.2
+    "@radix-ui/react-direction": 1.2.2
+    "@radix-ui/react-id": 1.1.7
+    "@radix-ui/react-primitive": 2.2.4
+    "@radix-ui/react-use-callback-ref": 1.1.7
+    "@radix-ui/react-use-controllable-state": 1.3.4
+    "@radix-ui/react-use-is-hydrated": 0.1.5
+    "@radix-ui/react-use-layout-effect": 1.1.6
+    "@radix-ui/utils": 0.0.6
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 80d2dca56ec740b71ba6a2780a843a87db65aa91d0cc0f8660a10f43c89c56cf7fdb7d2b6cacf11144233a03c0208c65c4c7a1be386b9a9f2a907ab349b970cb
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-slot@npm:1.5.4, @radix-ui/react-slot@npm:^1.2.0":
+  version: 1.5.4
+  resolution: "@radix-ui/react-slot@npm:1.5.4"
+  dependencies:
+    "@radix-ui/react-compose-refs": 1.1.7
+    "@radix-ui/utils": 0.0.6
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 493c1aef33833eef01fff075517a20a7ee2a044bb77e42e63737b2340ef223699aa8a6c2cf3c55460dbbeb72bb55be28d6dc347309264ecd5ebd003b346f45b1
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-tabs@npm:^1.1.12":
+  version: 1.2.6
+  resolution: "@radix-ui/react-tabs@npm:1.2.6"
+  dependencies:
+    "@radix-ui/react-context": 1.3.2
+    "@radix-ui/react-direction": 1.2.2
+    "@radix-ui/react-id": 1.1.7
+    "@radix-ui/react-presence": 1.1.15
+    "@radix-ui/react-primitive": 2.2.4
+    "@radix-ui/react-roving-focus": 1.2.6
+    "@radix-ui/react-use-controllable-state": 1.3.4
+    "@radix-ui/utils": 0.0.6
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 20b520659257a464de160864933932ece3905b7b5ac88b9c27e3cefa7749e61b953697c52fcb56d02972f12c60587362516227e61f484d75e4f77311ba3d7621
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-callback-ref@npm:1.1.7":
+  version: 1.1.7
+  resolution: "@radix-ui/react-use-callback-ref@npm:1.1.7"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": 1.1.6
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 72d3fb8c47b80e6838a7ca2795494a109cd4fac03a3a023ed46c8feb20ea2348b485159de2c9a0c7a1b47c790611a1738dcb5722c064b04a27d48dc0bd2a73cc
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-controllable-state@npm:1.3.4":
+  version: 1.3.4
+  resolution: "@radix-ui/react-use-controllable-state@npm:1.3.4"
+  dependencies:
+    "@radix-ui/react-use-effect-event": 0.0.7
+    "@radix-ui/react-use-layout-effect": 1.1.6
+    "@radix-ui/utils": 0.0.6
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: afa15a5aedc66a92a0710e02a2675369c8a767cdacade13a7f774583364d16bf0bdd1d739e69e63fec2dfdec408212bff4fb12f6c2f2dd26efda81291664ca1e
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-effect-event@npm:0.0.7":
+  version: 0.0.7
+  resolution: "@radix-ui/react-use-effect-event@npm:0.0.7"
+  dependencies:
+    "@radix-ui/react-use-layout-effect": 1.1.6
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 03cd27b29e2df0d9ecb619514471de1ff37b5d31e7d0c9cff92c268d6696ff919d54f5c8159b7b8c0197825774f55499199e2539b67d5bed17bce9b4f824e863
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-is-hydrated@npm:0.1.5":
+  version: 0.1.5
+  resolution: "@radix-ui/react-use-is-hydrated@npm:0.1.5"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 579e2f8923c118f64d08a2e9e2219b4189d35affc4aba0fd9d8cdea96d45c38ba142bd3f3961d487522b2f44b60820f0acea57ce7026395c59f572c13f687db5
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-layout-effect@npm:1.1.6":
+  version: 1.1.6
+  resolution: "@radix-ui/react-use-layout-effect@npm:1.1.6"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: f8851bf777c67da9dcb96d417c5ebaa9fcf4f35e426be3929c1cfd070b80d1b21646386cf74669e89e99920f8c3e731505c8f9a141fe7f79fa26affa879b5d06
+  languageName: node
+  linkType: hard
+
+"@radix-ui/utils@npm:0.0.6":
+  version: 0.0.6
+  resolution: "@radix-ui/utils@npm:0.0.6"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+    react:
+      optional: true
+    react-dom:
+      optional: true
+  checksum: cc1302428089b2834acf167d21f86ad8305fd468bf0028996d3e26f847102499fe5c6f6f234bb12b4905660c37f7c310504952003d1986ae48efca096db56353
   languageName: node
   linkType: hard
 
@@ -2898,6 +3218,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"client-only@npm:^0.0.1":
+  version: 0.0.1
+  resolution: "client-only@npm:0.0.1"
+  checksum: 0c16bf660dadb90610553c1d8946a7fdfb81d624adea073b8440b7d795d5b5b08beb3c950c6a2cf16279365a3265158a236876d92bce16423c485c322d7dfaf8
+  languageName: node
+  linkType: hard
+
 "cliui@npm:^8.0.1":
   version: 8.0.1
   resolution: "cliui@npm:8.0.1"
@@ -3357,6 +3684,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-glass-effect@npm:^58.0.6":
+  version: 58.0.6
+  resolution: "expo-glass-effect@npm:58.0.6"
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: f8345c98cbac35b736323fd29db1a3323b272e125395760cef787b11d95834fde29665b7d6bf26550579ab733417e58ddcfec8f85ee18e245e265936580f92c5
+  languageName: node
+  linkType: hard
+
 "expo-image-loader@npm:~58.0.3":
   version: 58.0.3
   resolution: "expo-image-loader@npm:58.0.3"
@@ -3391,6 +3729,20 @@ __metadata:
     expo: "*"
     react: "*"
   checksum: f9e284df3f2be49f1fbd35b2cab3f47d4dd85d26f042a96c467b45cb8470e265eecca707d7a70614b9fb09f59e6b5d430798724f0af1decc2e183f8f0ab95c58
+  languageName: node
+  linkType: hard
+
+"expo-linking@npm:~58.0.17":
+  version: 58.0.17
+  resolution: "expo-linking@npm:58.0.17"
+  dependencies:
+    expo-constants: ~58.0.16
+    invariant: ^2.2.4
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: b6e360bc7c09b90e2b7af7204f124f5993d9561e1f81a6d84b4a5dbac9f53c2ecb19c1159342c0304435616840d7959136877be964c1ec96b0bd836af213f59f
   languageName: node
   linkType: hard
 
@@ -3480,6 +3832,73 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-router@npm:~58.1.1":
+  version: 58.1.1
+  resolution: "expo-router@npm:58.1.1"
+  dependencies:
+    "@expo/log-box": ^58.0.16
+    "@expo/metro-runtime": ^58.0.19
+    "@expo/schema-utils": ^58.0.3
+    "@radix-ui/react-slot": ^1.2.0
+    "@radix-ui/react-tabs": ^1.1.12
+    "@react-native/normalize-colors": 0.88.2
+    client-only: ^0.0.1
+    expo-glass-effect: ^58.0.6
+    expo-server: ^58.1.2
+    expo-status-bar: ^58.0.6
+    nanoid: ^3.3.18
+    react-fast-compare: ^3.2.2
+    react-is: ^19.1.0
+    react-native-drawer-layout: ^4.2.12
+    react-native-screens: ^4.30.1 || ^5.0.0-beta.2
+    server-only: ^0.0.1
+    sf-symbols-typescript: ^2.1.0
+    standard-navigation: ^0.0.5
+  peerDependencies:
+    "@expo/log-box": ^58.0.16
+    "@expo/metro-runtime": ^58.0.19
+    "@expo/ui": ^58.2.0
+    "@react-native-masked-view/masked-view": ^0.3.2
+    "@testing-library/react-native": ">= 14.0.0"
+    expo: "*"
+    expo-constants: ^58.0.16
+    expo-linking: ^58.0.17
+    expo-symbols: ^58.0.5
+    react: "*"
+    react-dom: "*"
+    react-native: "*"
+    react-native-gesture-handler: "*"
+    react-native-reanimated: "*"
+    react-native-safe-area-context: ">= 5.4.0"
+    react-native-screens: ^4.30.1 || ^5.0.0-beta.2
+    react-native-web: "*"
+    react-native-worklets: "*"
+    react-server-dom-webpack: ~19.0.4 || ~19.1.5 || ~19.2.4 || ~19.3.0
+  peerDependenciesMeta:
+    "@expo/ui":
+      optional: true
+    "@react-native-masked-view/masked-view":
+      optional: true
+    "@testing-library/react-native":
+      optional: true
+    expo-symbols:
+      optional: true
+    react-dom:
+      optional: true
+    react-native-gesture-handler:
+      optional: true
+    react-native-reanimated:
+      optional: true
+    react-native-web:
+      optional: true
+    react-native-worklets:
+      optional: true
+    react-server-dom-webpack:
+      optional: true
+  checksum: f977f23b9a0c4b7e3913064cdc6dd193f682163d2f5576b8aff46e0558d6e3f399407b67e37feecb1b272edb825ae7e0bde0287045daefcc3834ad7b03a061ee
+  languageName: node
+  linkType: hard
+
 "expo-server@npm:^58.1.2":
   version: 58.1.2
   resolution: "expo-server@npm:58.1.2"
@@ -3487,7 +3906,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-status-bar@npm:~58.0.3":
+"expo-status-bar@npm:^58.0.6, expo-status-bar@npm:~58.0.3":
   version: 58.0.6
   resolution: "expo-status-bar@npm:58.0.6"
   peerDependencies:
@@ -3495,6 +3914,21 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: ebe93da6e92d65cef08bd899040874993cce8fb73012ea18ddc9b28413a830b6c7cccc49b4f9c6a9ddb0019ed132308cacd73973b1294199c92d8208be4bc00c
+  languageName: node
+  linkType: hard
+
+"expo-symbols@npm:~58.0.5":
+  version: 58.0.5
+  resolution: "expo-symbols@npm:58.0.5"
+  dependencies:
+    "@expo-google-fonts/material-symbols": ^0.4.1
+    sf-symbols-typescript: ^2.0.0
+  peerDependencies:
+    expo: "*"
+    expo-font: "*"
+    react: "*"
+    react-native: "*"
+  checksum: abce3134181c01ece31cbe1fe6468a081a70a491b3d0ba8e3cda7a197add989efb55886c89015f6f48e4c0ba057e205128316021a909e544215648408b8717e2
   languageName: node
   linkType: hard
 
@@ -4868,7 +5302,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nanoid@npm:^3.3.20":
+"nanoid@npm:^3.3.18, nanoid@npm:^3.3.20":
   version: 3.3.20
   resolution: "nanoid@npm:3.3.20"
   bin:
@@ -5224,10 +5658,33 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-fast-compare@npm:^3.2.2":
+  version: 3.2.4
+  resolution: "react-fast-compare@npm:3.2.4"
+  checksum: 414f2eed7b6152301390c16dd67b7adb91c364d93d9ad9021a37fe18e8ff08857c730c4f02e802168372c6812a4f785a8388b8a9c967d5d3550b0dbc534ad4b1
+  languageName: node
+  linkType: hard
+
+"react-freeze@npm:^1.0.0":
+  version: 1.0.4
+  resolution: "react-freeze@npm:1.0.4"
+  peerDependencies:
+    react: ">=17.0.0"
+  checksum: 6b4d93209dff04a1f25d9f8e0c56a9a8a80e7889e8e8267299f34449c7e41a9ab90cad24569d03dd7173b56b7496576dba68f71f1d4e5c8be72f0633023668bc
+  languageName: node
+  linkType: hard
+
 "react-is@npm:^18.0.0":
   version: 18.3.1
   resolution: "react-is@npm:18.3.1"
   checksum: e20fe84c86ff172fc8d898251b7cc2c43645d108bf96d0b8edf39b98f9a2cae97b40520ee7ed8ee0085ccc94736c4886294456033304151c3f94978cec03df21
+  languageName: node
+  linkType: hard
+
+"react-is@npm:^19.1.0":
+  version: 19.3.1
+  resolution: "react-is@npm:19.3.1"
+  checksum: e66f96e15807a8d5948502a026780b53ac95f993c5772f999e4e71ab591d5632fcc7f966abf6a8208ec6a2b880473ad61eb4767c332571422b2852e93f4750dc
   languageName: node
   linkType: hard
 
@@ -5263,6 +5720,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-drawer-layout@npm:^4.2.12":
+  version: 4.2.14
+  resolution: "react-native-drawer-layout@npm:4.2.14"
+  dependencies:
+    use-latest-callback: ^0.2.4
+  peerDependencies:
+    react: ">= 18.2.0"
+    react-native: "*"
+    react-native-gesture-handler: ">= 2.0.0"
+    react-native-reanimated: ">= 2.0.0"
+  checksum: 758accf85ff17458ea8035aec588762918edbcf64b6ff59df019a1dd9b5ffa324229959b66e637cadc021bbf11767ce782dbebf837d6afa08f3ac132c8452cb5
+  languageName: node
+  linkType: hard
+
 "react-native-safe-area-context@npm:~5.11.1":
   version: 5.11.1
   resolution: "react-native-safe-area-context@npm:5.11.1"
@@ -5273,18 +5744,52 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-screens@npm:^4.30.1 || ^5.0.0-beta.2":
+  version: 5.0.0-beta.2
+  resolution: "react-native-screens@npm:5.0.0-beta.2"
+  dependencies:
+    react-freeze: ^1.0.0
+    warn-once: ^0.1.0
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 11c5af59376d6c14f71da3252f0c698c617b90f984982f672d69e74c3d64e53bce943429482df39c630c5cb1dae9557773c8c47fdb5443783fc7cb871fc7b926
+  languageName: node
+  linkType: hard
+
+"react-native-screens@npm:~4.31.0":
+  version: 4.31.0
+  resolution: "react-native-screens@npm:4.31.0"
+  dependencies:
+    react-freeze: ^1.0.0
+    warn-once: ^0.1.0
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 33ec3bc5e686c6b6df36fa9b3e2496c732c2619c4f6ca5253cc99ad797f2f066d9cc982f657b12008b96e9220c49942a3d80509c6b01645809a63dda8e1f6c2b
+  languageName: node
+  linkType: hard
+
 "react-native-vin-example@workspace:example":
   version: 0.0.0-use.local
   resolution: "react-native-vin-example@workspace:example"
   dependencies:
+    "@expo/vector-icons": ^15.0.2
     "@types/react": ~19.3.0
     expo: ~58.1.4
+    expo-asset: ~58.0.21
+    expo-constants: ~58.0.16
     expo-dev-client: ~58.0.14
     expo-image-picker: ~58.0.10
+    expo-keep-awake: ~58.0.4
+    expo-linking: ~58.0.17
+    expo-router: ~58.1.1
     expo-status-bar: ~58.0.3
+    expo-symbols: ~58.0.5
     react: 19.3.0
     react-native: 0.88.2
     react-native-safe-area-context: ~5.11.1
+    react-native-screens: ~4.31.0
     react-native-vin: "workspace:*"
     typescript: ~6.0.3
   languageName: unknown
@@ -5584,10 +6089,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"server-only@npm:^0.0.1":
+  version: 0.0.1
+  resolution: "server-only@npm:0.0.1"
+  checksum: c432348956641ea3f460af8dc3765f3a1bdbcf7a1e0205b0756d868e6e6fe8934cdee6bff68401a1dd49ba4a831c75916517a877446d54b334f7de36fa273e53
+  languageName: node
+  linkType: hard
+
 "setprototypeof@npm:~1.2.0":
   version: 1.2.0
   resolution: "setprototypeof@npm:1.2.0"
   checksum: be18cbbf70e7d8097c97f713a2e76edf84e87299b40d085c6bf8b65314e994cc15e2e317727342fa6996e38e1f52c59720b53fe621e2eb593a6847bf0356db89
+  languageName: node
+  linkType: hard
+
+"sf-symbols-typescript@npm:^2.0.0, sf-symbols-typescript@npm:^2.1.0":
+  version: 2.2.0
+  resolution: "sf-symbols-typescript@npm:2.2.0"
+  checksum: e380b37afec5dbc9f3aced06c6e82ebe13d1bc25a3d5966fc52bcfa891cb56951dabbe8a98fc4d96ef86b2c556b23cf9686fc17df6c4aa1ec839f92ae280486c
   languageName: node
   linkType: hard
 
@@ -5697,6 +6216,13 @@ __metadata:
   dependencies:
     type-fest: ^0.7.1
   checksum: 1120cf716606ec6a8e25cc9b6ada79d7b91e6a599bba1a6664e6badc8b5f37987d7df7d9ad0344f717a042781fd8e1e999de08614a5afea451b68902421036b5
+  languageName: node
+  linkType: hard
+
+"standard-navigation@npm:^0.0.5":
+  version: 0.0.5
+  resolution: "standard-navigation@npm:0.0.5"
+  checksum: 89fdd54c597133e658829073abdce086aff111fd2c5593c771a9793757662ca582680193db6f5fc8c35374cd0fc0f28826417cb2c18a68ce5decb8718da93d08
   languageName: node
   linkType: hard
 
@@ -6002,6 +6528,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"use-latest-callback@npm:^0.2.4":
+  version: 0.2.6
+  resolution: "use-latest-callback@npm:0.2.6"
+  peerDependencies:
+    react: ">=16.8"
+  checksum: 67a245bf91b23ef0d2d2c8a52845da62e006867bd9d93a99ca4d2f859101fcd54c7afd4f5a3b8bb5d24283f516e7e41bd8226250ee39affc33bd1cfd622a5cfb
+  languageName: node
+  linkType: hard
+
 "utils-merge@npm:1.0.1":
   version: 1.0.1
   resolution: "utils-merge@npm:1.0.1"
@@ -6027,6 +6562,13 @@ __metadata:
   version: 1.0.1
   resolution: "vlq@npm:1.0.1"
   checksum: 67ab6dd35c787eaa02c0ff1a869dd07a230db08722fb6014adaaf432634808ddb070765f70958b47997e438c331790cfcf20902411b0d6453f1a2a5923522f55
+  languageName: node
+  linkType: hard
+
+"warn-once@npm:^0.1.0":
+  version: 0.1.1
+  resolution: "warn-once@npm:0.1.1"
+  checksum: e6a5a1f5a8dba7744399743d3cfb571db4c3947897875d4962a7c5b1bf2195ab4518c838cb4cea652e71729f21bba2e98dc75686f5fccde0fabbd894e2ed0c0d
   languageName: node
   linkType: hard
 

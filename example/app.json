@@ -29,9 +29,22 @@
     "plugins": [
       "./plugins/withUIScene.js",
       "./plugins/withVinCoreSource.js",
-      ["react-native-vin", { "cameraPermission": "VIN needs your camera to scan vehicle identification numbers." }],
+      [
+        "react-native-vin",
+        {
+          "cameraPermission": "VIN needs your camera to scan vehicle identification numbers."
+        }
+      ],
       "expo-dev-client",
-      ["expo-image-picker", { "photosPermission": "VIN needs your photos to scan a VIN from a picture." }]
-    ]
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "VIN needs your photos to scan a VIN from a picture."
+        }
+      ],
+      "expo-asset",
+      "expo-router"
+    ],
+    "scheme": "vin-example"
   }
 }

@@ -40,6 +40,8 @@ class VinModule : Module() {
     View(VinExpoView::class) {
       Prop("isActive") { view: VinExpoView, value: Boolean -> view.camera.isActive = value }
       Prop("torch") { view: VinExpoView, value: Boolean -> view.camera.torch = value }
+      Prop("zoom") { view: VinExpoView, value: Double -> view.camera.zoom = value }
+      Prop("showOverlay") { view: VinExpoView, value: Boolean -> view.camera.showOverlay = value }
       Prop("scansBarcodes") { view: VinExpoView, value: Boolean -> view.camera.scansBarcodes = value }
       Prop("scansText") { view: VinExpoView, value: Boolean -> view.camera.scansText = value }
       Events("onVin", "onError")
