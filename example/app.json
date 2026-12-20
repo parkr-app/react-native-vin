@@ -12,7 +12,8 @@
       "bundleIdentifier": "app.parkr.vin.example",
       "infoPlist": {
         "CFBundleDisplayName": "VIN"
-      }
+      },
+      "icon": "./assets/app.icon"
     },
     "android": {
       "package": "app.parkr.vin.example",
