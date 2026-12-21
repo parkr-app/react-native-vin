@@ -1,14 +1,42 @@
 import { StyleSheet, Text, View } from 'react-native';
-import type { VinInfo } from 'react-native-vin';
+import type { VinDetails, VinInfo } from 'react-native-vin';
+
+function engine({ displacementLiters, engineConfiguration, cylinders, horsepower, engineModel }: VinDetails) {
+  const parts = [
+    displacementLiters ? `${displacementLiters.toFixed(1)} L` : undefined,
+    engineConfiguration,
+    cylinders ? `${cylinders} cyl` : undefined,
+    horsepower ? `${horsepower} hp` : undefined,
+    engineModel,
+  ];
+  return parts.filter(Boolean).join(' · ') || undefined;
+}
+
+function place({ plantCity, plantState, plantCountry }: VinDetails) {
+  return [plantCity, plantState, plantCountry].filter(Boolean).join(', ') || undefined;
+}
 
 export function VinInfoCard({ info }: { info: VinInfo }) {
+  const { details } = info;
+  const years = details ? [details.modelYear] : info.modelYears;
   const rows: [string, string | undefined][] = [
     ['Make', info.make],
+    ['Model', details?.model],
+    ['Series', details?.series],
+    ['Trim', details?.trim],
+    ['Body', details?.bodyClass],
+    ['Doors', details?.doors?.toString()],
+    ['Engine', details && engine(details)],
+    ['Fuel', details?.fuelType],
+    ['Electrification', details?.electrification],
+    ['Transmission', details?.transmission],
+    ['Drive', details?.driveType],
+    ['Built in', details && place(details)],
     ['Manufacturer', info.manufacturer],
     ['Country', info.country],
     ['Region', info.region],
     ['Vehicle type', info.vehicleType],
-    ['Model year', info.modelYears.length ? info.modelYears.join(' or ') : undefined],
+    ['Model year', years.length ? years.join(' or ') : undefined],
     ['WMI', info.wmi],
     ['VDS', info.vds],
     ['Plant', info.plantCode],

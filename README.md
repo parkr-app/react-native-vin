@@ -41,6 +41,22 @@ Camera results carry `box` (where the VIN was, as fractions of the upright frame
 
 Errors have a `code`: `ERR_CAMERA`, `ERR_FILE`, `ERR_DATA` or `ERR_LICENSE_REQUIRED`.
 
+## Offline vehicle database (PRO)
+
+Without it, decoding gives the make, country, model year and plant code. The optional database, about 1.9 MB, adds a `details` object with the model, series, trim, body, engine, fuel, transmission, drive and factory. It is read by the native SDK and never goes online. It covers vehicles sold in the US, of every type; for other vehicles `details` is missing. PRO feature: it needs a license key in release builds.
+
+Turn it on in the Expo config plugin and run `npx expo prebuild`:
+
+```json
+["react-native-vin", { "offlineDatabase": true }]
+```
+
+```ts
+decodeVin('1HGCM82633A004352')?.details
+```
+
+Without the plugin, add `node_modules/react-native-vin/db/vin-db.bin` to the app target in Xcode and to `android/app/src/main/assets`.
+
 ## Licensing
 
 Development builds are debug builds, simulators and emulators, TestFlight and ad-hoc builds. Every feature works in them.
@@ -52,6 +68,7 @@ Without a key, release builds fall back quietly and never crash:
 - the overlay and scan region dimming are always shown
 - torch and zoom stay off
 - `scanImage` rejects with `ERR_LICENSE_REQUIRED`
+- `details` from the offline vehicle database is missing
 - the camera view shows "VIN: functionality is limited", and each disabled feature is logged once
 
 Get a key at [vin.parkr.app](https://vin.parkr.app).

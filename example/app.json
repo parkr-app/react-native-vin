@@ -33,7 +33,8 @@
       [
         "react-native-vin",
         {
-          "cameraPermission": "VIN needs your camera to scan vehicle identification numbers."
+          "cameraPermission": "VIN needs your camera to scan vehicle identification numbers.",
+          "offlineDatabase": true
         }
       ],
       "expo-dev-client",

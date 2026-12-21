@@ -21,6 +21,7 @@
     "ios/*.swift",
     "ios/VinKit.xcframework",
     "plugin",
+    "db",
     "app.plugin.js",
     "expo-module.config.json",
     "ReactNativeVin.podspec",

@@ -1,9 +1,13 @@
+const fs = require('fs');
+const path = require('path');
 const {
   AndroidConfig,
+  IOSConfig,
   createRunOncePlugin,
   withAndroidManifest,
   withDangerousMod,
   withInfoPlist,
+  withXcodeProject,
 } = require('expo/config-plugins');
 const pkg = require('./package.json');
 const { verifyLicenseKey } = require('./plugin/license');
@@ -35,8 +39,51 @@ function expoSdkVersion(config) {
   })();
 }
 
+const DATABASE_FILE = 'vin-db.bin';
+const DATABASE_SOURCE = path.join(__dirname, 'db', DATABASE_FILE);
+
+function syncDatabase(target, enabled) {
+  if (enabled) {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(DATABASE_SOURCE, target);
+  } else {
+    fs.rmSync(target, { force: true });
+  }
+}
+
+function withOfflineDatabase(config, enabled) {
+  config = withDangerousMod(config, [
+    'android',
+    (config) => {
+      syncDatabase(path.join(config.modRequest.platformProjectRoot, 'app/src/main/assets', DATABASE_FILE), enabled);
+      return config;
+    },
+  ]);
+  return withXcodeProject(config, (config) => {
+    const { platformProjectRoot, projectName } = config.modRequest;
+    const filepath = path.join(projectName, DATABASE_FILE);
+    syncDatabase(path.join(platformProjectRoot, filepath), enabled);
+    if (enabled && !config.modResults.hasFile(filepath)) {
+      IOSConfig.XcodeUtils.addResourceFileToGroup({
+        filepath,
+        groupName: projectName,
+        project: config.modResults,
+        isBuildFile: true,
+        verbose: true,
+      });
+    } else if (!enabled && config.modResults.hasFile(filepath)) {
+      config.modResults.removeResourceFile(filepath, {
+        target: IOSConfig.XcodeUtils.getApplicationNativeTarget({ project: config.modResults, projectName }).uuid,
+      });
+    }
+    return config;
+  });
+}
+
 const withVin = (config, props = {}) => {
-  const { cameraPermission, licenseKey, telemetry } = props;
+  const { cameraPermission, licenseKey, telemetry, offlineDatabase = false } = props;
+
+  config = withOfflineDatabase(config, offlineDatabase);
 
   config = withInfoPlist(config, (config) => {
     if (cameraPermission !== false) {
