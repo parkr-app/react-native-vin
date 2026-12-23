@@ -3702,6 +3702,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-haptics@npm:~58.0.8":
+  version: 58.0.8
+  resolution: "expo-haptics@npm:58.0.8"
+  peerDependencies:
+    expo: "*"
+  checksum: 4f92ebe412b47bc41cd243cb7ffa5068dc5f62f288569b011c5ae432c2c55620cb0973ea94c079435bddc781f56baf72b2396367c98c2a68b0c54a8dc13de859
+  languageName: node
+  linkType: hard
+
 "expo-image-loader@npm:~58.0.3":
   version: 58.0.3
   resolution: "expo-image-loader@npm:58.0.3"
@@ -5788,6 +5797,7 @@ __metadata:
     expo-asset: ~58.0.21
     expo-constants: ~58.0.16
     expo-dev-client: ~58.0.14
+    expo-haptics: ~58.0.8
     expo-image-picker: ~58.0.10
     expo-keep-awake: ~58.0.4
     expo-linking: ~58.0.17

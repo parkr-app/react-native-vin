@@ -1,17 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
+import * as Haptics from 'expo-haptics';
 import { useIsFocused } from 'expo-router';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { VinCameraView, useCameraPermissions, type VinResult } from 'react-native-vin';
 import { SettingsModal } from '../components/SettingsModal';
-import { VinBanner } from '../components/VinBanner';
 import { VinDetailsModal } from '../components/VinDetailsModal';
+import { VinList } from '../components/VinList';
 import { MOCK_CAMERA_IMAGE, toOverlayStyle, useVinSettings } from '../contexts/VinSettingsContext';
 
 const ZOOM_LEVELS = [1, 2, 3, 5];
 const KEEP_AWAKE_TAG = 'scan';
+const RECENT_LIMIT = 3;
 const SCAN_REGION = { x: 0.05, y: 0.12, width: 0.9, height: 0.25 };
 
 export default function ScanScreen() {
@@ -21,7 +23,7 @@ export default function ScanScreen() {
   const overlayStyle = useMemo(() => toOverlayStyle(overlay), [overlay]);
   const [showSettings, setShowSettings] = useState(false);
   const [permission, requestPermission] = useCameraPermissions({ request: true });
-  const [latest, setLatest] = useState<VinResult | null>(null);
+  const [recent, setRecent] = useState<VinResult[]>([]);
   const [opened, setOpened] = useState<VinResult | null>(null);
   const [showDetails, setShowDetails] = useState(false);
   const [torch, setTorch] = useState(false);
@@ -35,9 +37,14 @@ export default function ScanScreen() {
   };
 
   const onVin = (found: VinResult) => {
-    setLatest(found);
+    if (!recent.some(({ vin }) => vin === found.vin)) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      setRecent([found, ...recent].slice(0, RECENT_LIMIT));
+    }
     if (settings.singleScan) openDetails(found);
   };
+
+  const removeRecent = ({ vin }: VinResult) => setRecent(recent.filter((result) => result.vin !== vin));
 
   useEffect(() => {
     if (!scanning) return;
@@ -109,9 +116,9 @@ export default function ScanScreen() {
         </Pressable>
       </View>
 
-      {latest ? (
-        <View style={[styles.banner, { bottom: bottom + 16 }]}>
-          <VinBanner info={latest.info} onPress={() => openDetails(latest)} />
+      {recent.length > 0 ? (
+        <View style={[styles.recent, { bottom: bottom + 16 }]}>
+          <VinList results={recent} onOpen={openDetails} onRemove={removeRecent} />
         </View>
       ) : (
         <View style={[styles.bottomBar, { bottom: bottom + 16 }]} pointerEvents="none">
@@ -135,7 +142,7 @@ const styles = StyleSheet.create({
   primaryButtonText: { color: '#1C1C1E', fontWeight: '700' },
   secondaryButton: { marginTop: 12, paddingHorizontal: 20, paddingVertical: 12 },
   secondaryButtonText: { color: 'white', fontWeight: '600' },
-  banner: { position: 'absolute', left: 16, right: 16 },
+  recent: { position: 'absolute', left: 16, right: 16 },
   sideBar: { position: 'absolute', right: 16, gap: 8 },
   chip: {
     width: 44,
