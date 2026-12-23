@@ -3181,6 +3181,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"car-logos@npm:^0.2.1":
+  version: 0.2.1
+  resolution: "car-logos@npm:0.2.1"
+  peerDependencies:
+    react: ">=17"
+    react-native-svg: ">=13"
+    subset-font: ">=2"
+  peerDependenciesMeta:
+    react:
+      optional: true
+    react-native-svg:
+      optional: true
+    subset-font:
+      optional: true
+  bin:
+    car-logos: bin/car-logos.js
+  checksum: 07b959ccc51bfdbe2ce353ce4adf233a89083ba5784b0f14ad2296a0eab63fbfe3d5d26ad0157970cab963aaa30df43007e2eee62c99ee1f936a5093dcc7982d
+  languageName: node
+  linkType: hard
+
 "chalk@npm:^2.0.1, chalk@npm:^2.4.2":
   version: 2.4.2
   resolution: "chalk@npm:2.4.2"
@@ -5793,6 +5813,7 @@ __metadata:
     "@expo/vector-icons": ^15.0.2
     "@react-native-community/slider": 5.2.1
     "@types/react": ~19.3.0
+    car-logos: ^0.2.1
     expo: ~58.1.4
     expo-asset: ~58.0.21
     expo-constants: ~58.0.16

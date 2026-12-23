@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { VinInfo, VinResult } from 'react-native-vin';
+import { BrandLogo } from './BrandLogo';
 
 type Props = {
   results: VinResult[];
@@ -25,7 +26,7 @@ export function VinList({ results, onOpen, onRemove }: Props) {
             accessibilityLabel={`${vehicleTitle(result.info)}, ${result.vin}`}
             accessibilityHint="Shows everything known about this vehicle"
           >
-            <Ionicons name="car-sport" size={24} color="#FFD60A" />
+            <BrandLogo info={result.info} />
             <View style={styles.texts}>
               <Text style={styles.title} numberOfLines={1}>
                 {vehicleTitle(result.info)}
