@@ -61,7 +61,7 @@ const VinSettingsContext = createContext<VinSettingsContextValue | null>(null);
 export function VinSettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [restrictRegion, setRestrictRegion] = useState(false);
-  const [showFps, setShowFps] = useState(false);
+  const [showFps, setShowFps] = useState(true);
   const [mockCamera, setMockCamera] = useState(false);
   const [overlay, setOverlay] = useState(DEFAULT_OVERLAY);
   return (
