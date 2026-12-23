@@ -63,7 +63,7 @@ export function VinCameraView({
   isActive = true,
   torch = false,
   zoom = 1,
-  throttle = 100,
+  throttle = 0,
   showOverlay = true,
   overlayStyle,
   showRegion = true,

@@ -28,7 +28,7 @@ decodeVin('WVWZZZ1KZ8W123456');
 
 | API | What |
 | --- | --- |
-| `<VinCameraView>` | Camera preview. `onVin` fires once per VIN when it is confirmed. Props: `isActive`, `torch`, `zoom`, `throttle` (minimum milliseconds between scanned frames, 100 by default), `showOverlay` (live boxes, on by default), `overlayStyle` (box and label colours, widths and font size), `region` (scan only inside `{ x, y, width, height }`, fractions of the view) and `showRegion` (dim outside it), `showFps` (frames scanned per second) and `mockImage` (scan a still image instead of the camera, for simulators and demos; a URI or a `require()`d asset), `scansBarcodes`, `scansText`, `onError` |
+| `<VinCameraView>` | Camera preview. `onVin` fires once per VIN when it is confirmed. Props: `isActive`, `torch`, `zoom`, `throttle` (minimum milliseconds between scanned frames, 0 by default: as fast as the device allows), `showOverlay` (live boxes, on by default), `overlayStyle` (box and label colours, widths and font size), `region` (scan only inside `{ x, y, width, height }`, fractions of the view) and `showRegion` (dim outside it), `showFps` (frames scanned per second) and `mockImage` (scan a still image instead of the camera, for simulators and demos; a URI or a `require()`d asset), `scansBarcodes`, `scansText`, `onError` |
 | `scanImage(uri)` | VINs in a photo (PRO) |
 | `decodeVin(vin)` | Offline decoding: region, country, make, manufacturer, vehicle type, model years, plant, serial, check digit |
 | `isValidVin(vin)` | 17 valid characters, with a valid check digit where one is required |
