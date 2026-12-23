@@ -46,6 +46,9 @@ android {
 
   defaultConfig {
     minSdkVersion getExtOrDefault("minSdkVersion")
+    if (useCoreSource) {
+      consumerProguardFiles new File(coreDir, "consumer-rules.pro")
+    }
   }
 
   compileOptions {
