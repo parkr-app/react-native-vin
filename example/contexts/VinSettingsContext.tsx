@@ -10,7 +10,7 @@ export type ScanSettings = {
 export const DEFAULT_SETTINGS: ScanSettings = {
   scansText: true,
   scansBarcodes: true,
-  singleScan: true,
+  singleScan: false,
 };
 
 export const MOCK_CAMERA_IMAGE = require('../assets/mock/jincheng-phone.jpg');

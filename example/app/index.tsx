@@ -2,16 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useIsFocused } from 'expo-router';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { VinCameraView, useCameraPermissions, type VinResult } from 'react-native-vin';
 import { SettingsModal } from '../components/SettingsModal';
-import { VinInfoCard } from '../components/VinInfoCard';
+import { VinBanner } from '../components/VinBanner';
+import { VinDetailsModal } from '../components/VinDetailsModal';
 import { MOCK_CAMERA_IMAGE, toOverlayStyle, useVinSettings } from '../contexts/VinSettingsContext';
 
 const ZOOM_LEVELS = [1, 2, 3, 5];
 const KEEP_AWAKE_TAG = 'scan';
-const MAX_RECENT = 4;
 const SCAN_REGION = { x: 0.05, y: 0.12, width: 0.9, height: 0.25 };
 
 export default function ScanScreen() {
@@ -20,24 +20,23 @@ export default function ScanScreen() {
   const { settings, restrictRegion, showFps, mockCamera, overlay } = useVinSettings();
   const overlayStyle = useMemo(() => toOverlayStyle(overlay), [overlay]);
   const [showSettings, setShowSettings] = useState(false);
-  const [recent, setRecent] = useState<VinResult[]>([]);
   const [permission, requestPermission] = useCameraPermissions({ request: true });
-  const [result, setResult] = useState<VinResult | null>(null);
+  const [latest, setLatest] = useState<VinResult | null>(null);
+  const [opened, setOpened] = useState<VinResult | null>(null);
+  const [showDetails, setShowDetails] = useState(false);
   const [torch, setTorch] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [error, setError] = useState<string | null>(null);
-  const scanning = isFocused && (mockCamera || !!permission?.granted) && !result;
+  const scanning = isFocused && (mockCamera || !!permission?.granted) && !(settings.singleScan && showDetails);
 
-  useEffect(() => {
-    setRecent([]);
-  }, [settings.singleScan]);
+  const openDetails = (found: VinResult) => {
+    setOpened(found);
+    setShowDetails(true);
+  };
 
   const onVin = (found: VinResult) => {
-    if (settings.singleScan) {
-      setResult(found);
-      return;
-    }
-    setRecent((current) => [found, ...current.filter((r) => r.vin !== found.vin)].slice(0, MAX_RECENT));
+    setLatest(found);
+    if (settings.singleScan) openDetails(found);
   };
 
   useEffect(() => {
@@ -110,28 +109,9 @@ export default function ScanScreen() {
         </Pressable>
       </View>
 
-      {result ? (
-        <View style={[styles.sheet, { paddingBottom: bottom + 16 }]}>
-          <ScrollView contentContainerStyle={styles.sheetContent}>
-            <Text style={styles.muted}>Read from {result.source}</Text>
-            <VinInfoCard info={result.info} />
-          </ScrollView>
-          <Pressable style={[styles.primaryButton, styles.sheetButton]} onPress={() => setResult(null)}>
-            <Text style={styles.primaryButtonText}>Scan again</Text>
-          </Pressable>
-        </View>
-      ) : recent.length > 0 ? (
-        <View style={[styles.readout, { bottom: bottom + 16 }]}>
-          {recent.map((r) => (
-            <Pressable key={r.vin} style={styles.readoutRow} onPress={() => setResult(r)}>
-              <Text style={styles.readoutVin} numberOfLines={1}>
-                {r.vin}
-              </Text>
-              <Text style={styles.readoutMake} numberOfLines={1}>
-                {r.info.make ?? r.info.country ?? ''}
-              </Text>
-            </Pressable>
-          ))}
+      {latest ? (
+        <View style={[styles.banner, { bottom: bottom + 16 }]}>
+          <VinBanner info={latest.info} onPress={() => openDetails(latest)} />
         </View>
       ) : (
         <View style={[styles.bottomBar, { bottom: bottom + 16 }]} pointerEvents="none">
@@ -141,6 +121,7 @@ export default function ScanScreen() {
         </View>
       )}
 
+      <VinDetailsModal visible={showDetails} result={opened} onClose={() => setShowDetails(false)} />
       <SettingsModal visible={showSettings} onClose={() => setShowSettings(false)} />
     </View>
   );
@@ -154,18 +135,7 @@ const styles = StyleSheet.create({
   primaryButtonText: { color: '#1C1C1E', fontWeight: '700' },
   secondaryButton: { marginTop: 12, paddingHorizontal: 20, paddingVertical: 12 },
   secondaryButtonText: { color: 'white', fontWeight: '600' },
-  readout: {
-    position: 'absolute',
-    left: 16,
-    right: 16,
-    backgroundColor: 'rgba(17,24,39,0.85)',
-    borderRadius: 12,
-    padding: 12,
-    gap: 8,
-  },
-  readoutRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  readoutVin: { color: 'white', fontSize: 15, fontWeight: '700', fontFamily: 'Menlo', flexShrink: 0 },
-  readoutMake: { color: '#9CA3AF', fontSize: 14, flex: 1, textAlign: 'right' },
+  banner: { position: 'absolute', left: 16, right: 16 },
   sideBar: { position: 'absolute', right: 16, gap: 8 },
   chip: {
     width: 44,
@@ -181,17 +151,4 @@ const styles = StyleSheet.create({
   bottomBar: { position: 'absolute', left: 16, right: 16, alignItems: 'center' },
   hint: { color: 'white', fontWeight: '600', textAlign: 'center', textShadowColor: 'black', textShadowRadius: 4 },
   error: { color: '#F87171', fontWeight: '600', textAlign: 'center' },
-  muted: { color: '#9CA3AF', textAlign: 'center' },
-  sheet: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    maxHeight: '75%',
-    backgroundColor: '#111827',
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-  },
-  sheetContent: { padding: 16, gap: 12 },
-  sheetButton: { marginHorizontal: 16 },
 });

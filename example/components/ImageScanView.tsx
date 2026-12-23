@@ -10,19 +10,17 @@ export type ImageScan = {
   error: string | null;
 };
 
+function describeOutcome({ expected, hasNoVin }: Example, found: string[]) {
+  if (hasNoVin) return found.length ? 'Read by mistake: there is no valid VIN here' : 'Correct: there is no valid VIN to read here';
+  if (expected && found.includes(expected)) return `Read correctly: ${expected}`;
+  if (expected) return `${found.length ? 'Misread' : 'Not read'}. The VIN is ${expected}`;
+  return found.length ? 'Read, although this is a hard case' : 'Not read. This is a known limit of the built-in text recognition.';
+}
+
 export function ImageScanView({ scan, example }: { scan: ImageScan; example?: Example }) {
   const { bottom } = useSafeAreaInsets();
   const found = scan.results?.map((r) => r.vin) ?? [];
-  const verdict =
-    example && scan.results
-      ? example.expected
-        ? found.includes(example.expected)
-          ? `Read correctly: ${example.expected}`
-          : `Expected ${example.expected}`
-        : found.length
-          ? 'Read, although this is a hard case'
-          : 'Not read. This is a known limit of the built-in text recognition.'
-      : null;
+  const verdict = example && scan.results ? describeOutcome(example, found) : null;
 
   return (
     <ScrollView style={styles.background} contentContainerStyle={[styles.page, { paddingBottom: bottom + 24 }]}>
