@@ -59,7 +59,7 @@ Without the plugin, add `node_modules/react-native-vin/db/vin-db.bin` to the app
 
 ## Licensing
 
-Development builds are debug builds, simulators and emulators, TestFlight and ad-hoc builds. Every feature works in them.
+Development builds are debug, iOS simulator, TestFlight and ad-hoc builds. On Android only debuggable builds count, so a release build needs a key on an emulator too. Every feature works in them.
 
 Without a key, release builds fall back quietly and never crash:
 
