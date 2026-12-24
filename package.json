@@ -1,6 +1,6 @@
 {
   "name": "react-native-vin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "On-device VIN scanner and decoder for React Native and Expo",
   "source": "./src/index.tsx",
   "main": "./lib/module/index.js",
