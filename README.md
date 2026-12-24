@@ -1,8 +1,47 @@
-# react-native-vin
+<p align="center">
+  <img src=".github/assets/logo.svg" width="96" height="96" alt="react-native-vin logo">
+</p>
 
-On-device VIN scanner and decoder for React Native and Expo. Reads VINs from printed text and from barcodes (Code 39, Code 128, Data Matrix, QR, PDF417), checks them, and decodes the manufacturer, country and model year offline.
+<h1 align="center">react-native-vin</h1>
 
-> Private preview. Not published to npm yet.
+<p align="center">On-device VIN scanner and decoder for React Native and Expo.</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/react-native-vin"><img src="https://img.shields.io/npm/v/react-native-vin?color=ffd60a&labelColor=000" alt="npm version"></a>
+  <a href="https://github.com/parkr-app/react-native-vin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/parkr-app/react-native-vin/ci.yml?branch=main&labelColor=000" alt="CI"></a>
+  <img src="https://img.shields.io/badge/platforms-iOS%20%7C%20Android-ffd60a?labelColor=000" alt="iOS and Android">
+</p>
+
+<p align="center">
+  <img src="https://vin.parkr.app/screenshots/ios-scan-tesla.webp" width="200" alt="iPhone: a live scan reads the VIN of a 2007 Tesla through the windshield">
+  <img src="https://vin.parkr.app/screenshots/ios-details-honda.webp" width="200" alt="iPhone: a Honda VIN decoded to model, trim, engine and factory">
+  <img src="https://vin.parkr.app/screenshots/android-barcode-honda.webp" width="200" alt="Android: a live scan reads the VIN barcode on a Honda label">
+  <img src="https://vin.parkr.app/screenshots/android-decode-volkswagen.webp" width="200" alt="Android: a typed Volkswagen VIN decoded to make, factory and model year">
+</p>
+<p align="center"><sub>The <a href="example">example app</a> on iPhone and Android. Tesla photo: <a href="https://www.flickr.com/photos/35828669@N00/2893147924">Spencer T.</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and sharpened. The Honda label is a sample.</sub></p>
+
+- Fully offline, runs on the device (Apple Vision on iOS, bundled ML Kit models on Android)
+- Live camera scanning at 30 FPS, with a box around every VIN in view
+- Reads printed VINs and barcodes: Code 39, Code 128, Data Matrix, QR and PDF417
+- Checks the check digit and combines several reads before it reports a VIN
+- Decodes make, manufacturer, country, model year and plant, plus model, trim and engine with the optional offline database (vehicles sold in the US)
+- Recognition in photos
+
+**The basic scanner is free, also in production.** PRO features need a license key in release builds and work without one in development builds. See [Licensing](#licensing) and [vin.parkr.app](https://vin.parkr.app/?utm_source=readme-react-native).
+
+## Platforms
+
+One license key covers your app on every platform.
+
+| Platform | Package | Repository |
+| --- | --- | --- |
+| Expo and React Native | `react-native-vin` on npm | [parkr-app/react-native-vin](https://github.com/parkr-app/react-native-vin) |
+| iOS (Swift) | `VinKit` through Swift Package Manager | [parkr-app/vin-ios](https://github.com/parkr-app/vin-ios) |
+| Android (Kotlin) | `app.parkr:vin` on Maven Central | [parkr-app/vin-android](https://github.com/parkr-app/vin-android) |
+| Flutter | `flutter_vin` on pub.dev | [parkr-app/flutter_vin](https://github.com/parkr-app/flutter_vin) |
+| Capacitor | `capacitor-vin` on npm | [parkr-app/capacitor-vin](https://github.com/parkr-app/capacitor-vin) |
+
+## Installation
 
 ```sh
 npx expo install react-native-vin
@@ -11,6 +50,8 @@ npx expo install react-native-vin
 ```json
 { "plugins": [["react-native-vin", { "cameraPermission": "Scan the VIN of your car" }]] }
 ```
+
+## Usage
 
 ```tsx
 import { VinCameraView, decodeVin, useCameraPermissions } from 'react-native-vin';
@@ -71,7 +112,7 @@ Without a key, release builds fall back quietly and never crash:
 - `details` from the offline vehicle database is missing
 - the camera view shows "VIN: functionality is limited", and each disabled feature is logged once
 
-Get a key at [vin.parkr.app](https://vin.parkr.app).
+Get a key at [vin.parkr.app](https://vin.parkr.app/?utm_source=readme-react-native).
 
 Add the key with the config plugin:
 
