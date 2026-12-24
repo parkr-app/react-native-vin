@@ -34,7 +34,8 @@
         "react-native-vin",
         {
           "cameraPermission": "VIN needs your camera to scan vehicle identification numbers.",
-          "offlineDatabase": true
+          "offlineDatabase": true,
+          "licenseKey": "eyJ2IjoxLCJraWQiOiJ2aW4tMjAyNi0xIiwic3ViIjoicGFya3IiLCJpZHMiOlsiYXBwLnBhcmtyLnZpbi5leGFtcGxlIl0sInBsYW4iOiJpbnRlcm5hbCIsInVwZGF0ZXNVbnRpbCI6IjIwOTktMTItMzEifQ.c7ZBCJDp_Qpo8AbvwCsi9lFqfk4Bl39TmTZ7VuSBAvphob-_DCcZeyFw1CLrhQrUqKth4qayQBd0Wi5kbZo_Dw"
         }
       ],
       "expo-dev-client",
